@@ -22,11 +22,19 @@ settings:
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
 
+schemes:
+  SocialTimeMonitor:
+    build:
+      targets:
+        SocialTimeMonitor: all
+    test:
+      targets:
+        - SocialTimeMonitorUITests
+
 targets:
   SocialTimeMonitor:
     type: application
     platform: iOS
-    scheme: {}
     sources:
       - App
       - Shared
@@ -95,6 +103,14 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.YOURORG.socialtimemonitor.UsageMonitor
     entitlements:
       path: Config/UsageMonitor.entitlements
+
+  SocialTimeMonitorUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: SocialTimeMonitor
 
 # Note (Session 0): if XcodeGen rejects `app-extension` for the report
 # extension, try type `extension-kit-extension` and record the change in

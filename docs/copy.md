@@ -10,21 +10,21 @@ then run the script to regenerate this page.
 | Add or remove apps | `App/Target/SettingsScreen.swift:108` |
 | Alerts paused: under test | `App/Target/SettingsScreen.swift:100` |
 | Choose apps | `App/Home/HomeScreen.swift:157` |
-| Choose my own | `App/Onboarding/OnboardingFlow.swift:139` |
+| Choose my own | `App/Onboarding/OnboardingFlow.swift:141` |
 | Continue | `App/Onboarding/OnboardingFlow.swift:28` |
 | Copy report | `App/Diagnostics/DiagnosticsScreen.swift:188` |
 | Daily | `App/Target/TargetScreen.swift:28` |
-| Daily target | `App/Demo/DemoDetailScreen.swift:134; App/Detail/AppTargetSheet.swift:21` |
+| Daily target | `App/Demo/DemoDetailScreen.swift:136; App/Detail/AppTargetSheet.swift:21` |
 | Demo values (no live report) | `App/Diagnostics/DiagnosticsScreen.swift:104` |
 | Diagnostics (Gate A checklist) | `App/Target/SettingsScreen.swift:126` |
 | Diagnostics test | `App/Diagnostics/DiagnosticsSupport.swift:68` |
-| Edit | `App/Target/PerAppTargetsCard.swift:110` |
+| Edit | `App/Target/PerAppTargetsCard.swift:118` |
 | Everything stays on this phone. No account, no server, no analytics. Your usage figures never leave it. | `App/Target/SettingsScreen.swift:144` |
 | EXT report | `SharedUI/DiagnosticsViews.swift:49` |
 | Figures are approximate — open the app for the accurate total. | `UsageMonitor/UsageMonitor.swift:132` |
 | If you can read this, local notifications work. | `App/Diagnostics/DiagnosticsSupport.swift:69` |
 | Mode | `App/Target/TargetScreen.swift:27` |
-| Monitor | `App/Demo/DemoDetailScreen.swift:67; App/Detail/AppDetailScreen.swift:42` |
+| Monitor | `App/Demo/DemoDetailScreen.swift:68; App/Detail/AppDetailScreen.swift:42` |
 | Monitoring | `App/Target/SettingsScreen.swift:74; App/Target/TargetScreen.swift:38` |
 | No apps chosen | `App/Home/HomeScreen.swift:154` |
 | No per-app targets | `App/Target/PerAppTargetsCard.swift:28` |
@@ -32,11 +32,11 @@ then run the script to regenerate this page.
 | Not running | `App/Target/SettingsScreen.swift:79` |
 | Paused | `App/Home/HomeScreen.swift:144` |
 | Privacy | `App/Target/SettingsScreen.swift:140` |
-| Remove | `App/Target/PerAppTargetsCard.swift:116` |
-| Remove target | `App/Demo/DemoDetailScreen.swift:151; App/Target/PerAppTargetsCard.swift:180; App/Detail/AppTargetSheet.swift:43` |
+| Remove | `App/Target/PerAppTargetsCard.swift:124` |
+| Remove target | `App/Demo/DemoDetailScreen.swift:153; App/Target/PerAppTargetsCard.swift:200; App/Detail/AppTargetSheet.swift:43` |
 | Restart | `App/Diagnostics/DiagnosticsScreen.swift:134` |
 | Running | `App/Target/SettingsScreen.swift:88` |
-| Save | `App/Target/PerAppTargetsCard.swift:175; App/Detail/AppTargetSheet.swift:50` |
+| Save | `App/Target/PerAppTargetsCard.swift:195; App/Detail/AppTargetSheet.swift:50` |
 | Screen Time access | `App/Target/SettingsScreen.swift:61` |
 | Send test alert (10 s) | `App/Diagnostics/DiagnosticsScreen.swift:173` |
 | Set a target | `App/Home/HomeScreen.swift:29; App/Onboarding/OnboardingFlow.swift:111` |

@@ -60,6 +60,7 @@ struct AppShareCard: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(nameText), \(Core.HoursFormat.hours(minutes: item.minutes)), \(Int(item.sharePercent.rounded())) percent")
+        .accessibilityIdentifier("summary-card-\(item.rank)")
     }
 
     @ViewBuilder private var name: some View {

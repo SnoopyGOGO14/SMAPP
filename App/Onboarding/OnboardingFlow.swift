@@ -130,6 +130,8 @@ struct OnboardingFlow: View {
                         .background(Color("Card"), in: RoundedRectangle(cornerRadius: 18))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("onboarding-preset-\(minutes)")
+                    .accessibilityAddTraits(appState.targetMinutes == minutes ? [.isSelected] : [])
                 }
             }
             .padding(.horizontal, 24)

@@ -52,6 +52,7 @@ struct DemoDetailScreen: View {
                     Text("TikTok")
                         .font(.headline)
                         .foregroundStyle(Color("PrimaryText"))
+                        .accessibilityIdentifier("detail-title")
                 }
             }
             ToolbarItem(placement: .navigationBarLeading) {
@@ -65,6 +66,7 @@ struct DemoDetailScreen: View {
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Toggle("Monitor", isOn: .constant(true))
+                    .accessibilityIdentifier("detail-monitor-switch")
                     .toggleStyle(.switch)
                     .tint(.green)
                     .labelsHidden()

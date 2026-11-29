@@ -1,0 +1,77 @@
+name: uitests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: uitests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  uitests:
+    # Part 3.1 — drives the demo app in one simulator; publishes the
+    # summary and any failure screenshots to ci-logs/uitests/.
+    if: contains(github.event.head_commit.message, '[uitests]') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version | tee ci-uitests-toolchain.log
+          brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Run the UI tests
+        run: |
+          set -o pipefail
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | grep -oE "[0-9A-Fa-f-]{36}")
+          echo "UDID=$UDID" | tee -a ci-uitests-run.log
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          mkdir -p uitest-shots
+          xcodebuild test -project SocialTimeMonitor.xcodeproj -scheme SocialTimeMonitor \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -resultBundlePath build/uitests.xcresult \
+            2>&1 | tee ci-uitests-run.log || true
+          # Failure screenshots out of the result bundle.
+          xcrun xcresulttool export attachments --path build/uitests.xcresult --output-path uitest-shots 2>/dev/null || true
+
+      - name: Publish to ci-logs/uitests
+        if: always()
+        run: |
+          REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir out
+          cp ci-uitests-*.log out/ 2>/dev/null || true
+          {
+            echo "commit: $GITHUB_SHA run: $GITHUB_RUN_NUMBER"
+            grep -cE "Test Case .* passed" ci-uitests-run.log 2>/dev/null | sed 's/^/passed: /'
+            grep -cE "Test Case .* failed" ci-uitests-run.log 2>/dev/null | sed 's/^/failed: /'
+            grep -E "Test Case .* (passed|failed)" ci-uitests-run.log 2>/dev/null | tail -20
+          } > out/SUMMARY.txt
+          echo "uitests: $GITHUB_SHA ${{ job.status }} run:$GITHUB_RUN_NUMBER" >> out/STATUS.txt
+          publish() {
+            git clone -q --branch ci-logs --single-branch "$REPO" out_repo 2>/dev/null || { mkdir out_repo; cd out_repo; git init -q -b ci-logs; git remote add origin "$REPO"; cd ..; }
+            mkdir -p out_repo/uitests
+            cp out/ci-uitests-*.log out_repo/uitests/ 2>/dev/null || true
+            cp out/SUMMARY.txt out/STATUS.txt out_repo/uitests/ 2>/dev/null || true
+            cp uitest-shots/* out_repo/uitests/ 2>/dev/null || true
+            cp out/STATUS.txt out_repo/ 2>/dev/null || true
+            cd out_repo
+            git config user.name ci
+            git config user.email ci@users.noreply.github.com
+            git add -A
+            git commit -qm "uitests for $GITHUB_SHA" || true
+          }
+          attempt=0
+          until publish && git push -q origin ci-logs; do
+            attempt=$((attempt+1)); [ $attempt -ge 3 ] && echo "publish failed after 3 attempts" && exit 1
+            git fetch -q origin && git rebase -q origin/ci-logs || exit 1
+          done

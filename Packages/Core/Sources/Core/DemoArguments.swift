@@ -24,6 +24,8 @@ public struct DemoArguments: Equatable {
     public let day: Int?
     /// "end": scroll the screen to its bottom (X9's bottom capture).
     public let scroll: String?
+    /// Live-path capture flag (Part 2.2): skip onboarding once.
+    public let skipOnboarding: Bool
     /// Flags that carried values outside the legal sets.
     public let invalid: [String]
 
@@ -46,6 +48,7 @@ public struct DemoArguments: Equatable {
         var card: Int?
         var day: Int?
         var scroll: String?
+        var skipOnboarding = false
         var invalid: [String] = []
         var enabled = false
 
@@ -56,6 +59,9 @@ public struct DemoArguments: Equatable {
             switch flag {
             case "-demo":
                 enabled = true
+                index += 1
+            case "-skipOnboarding":
+                skipOnboarding = true
                 index += 1
             case "-screen":
                 if let value, Self.screens.contains(value) {
@@ -128,6 +134,7 @@ public struct DemoArguments: Equatable {
             card: card,
             day: day,
             scroll: scroll,
+            skipOnboarding: skipOnboarding,
             invalid: invalid
         )
     }

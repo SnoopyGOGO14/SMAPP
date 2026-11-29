@@ -30,6 +30,7 @@ struct AppUsageRow: View {
             }
         }
         .buttonStyle(HomeRowStyle())
+        .accessibilityIdentifier("home-row")
     }
 }
 

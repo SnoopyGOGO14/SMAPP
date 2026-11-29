@@ -24,6 +24,9 @@ struct SocialTimeMonitorApp: App {
         #if DEBUG
         if DemoMode.isEnabled {
             demoContent
+        } else if DemoMode.screen != nil || DemoMode.skipOnboarding {
+            // Part 2.2: live-path routing (no demo data).
+            liveRoutedContent
         } else {
             mainContent
         }
@@ -82,6 +85,15 @@ struct SocialTimeMonitorApp: App {
         .background(Color("Ground").ignoresSafeArea())
     }
 
+    /// Part 2.2: the live run's initial tab (0 without arguments).
+    var liveInitialTabForRun: Int {
+        #if DEBUG
+        return tabForScreen(DemoMode.screen)
+        #else
+        return 0
+        #endif
+    }
+
     private func tabForScreen(_ screen: String?) -> Int {
         switch screen {
         case "allapps", "summary": return 1
@@ -91,12 +103,30 @@ struct SocialTimeMonitorApp: App {
     }
     #endif
 
+    #if DEBUG
+    /// Part 2.2: live-path routing — `-screen` selects the initial
+    /// screen without demo data.
+    @ViewBuilder
+    private var liveRoutedContent: some View {
+        switch DemoMode.screen {
+        case "settings":
+            NavigationStack { SettingsScreen() }
+                .environment(appState)
+        case "diagnostics":
+            NavigationStack { DiagnosticsScreen() }
+                .environment(appState)
+        default:
+            mainContent
+        }
+    }
+    #endif
+
     private var mainContent: some View {
         ZStack(alignment: .top) {
             if appState.showOnboarding {
                 OnboardingFlow()
             } else {
-                RootTabs()
+                RootTabs(initialTab: liveInitialTabForRun)
             }
             #if DEBUG
             if !DemoMode.isEnabled && appState.showAccessBanner {

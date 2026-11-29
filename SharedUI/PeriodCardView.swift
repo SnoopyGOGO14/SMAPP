@@ -29,6 +29,7 @@ public struct PeriodCardView: View {
         VStack(alignment: .leading, spacing: 14) {
             // Linked text: the total, or the focused day ("Thu · 1h 01m").
             Text(linkedText)
+                .accessibilityIdentifier("detail-period-line")
                 .font(.system(size: totalSize, weight: .bold))
                 .foregroundStyle(Color("PrimaryText"))
                 .lineLimit(1)
@@ -109,6 +110,7 @@ public struct PeriodCardView: View {
                             .opacity(focusedDayID == nil || focused ? 1 : 0.22)
                             .frame(maxWidth: .infinity)
                             .contentShape(Rectangle())
+                            .accessibilityIdentifier("day-bar-\(day.id)")
                             .onTapGesture {
                                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                                 withAnimation(.easeInOut(duration: reduceMotion ? 0.15 : 0.3)) {

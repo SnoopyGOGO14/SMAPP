@@ -52,6 +52,7 @@ struct DayPillsRow: View {
                         .foregroundStyle(isSelected ? Color("Ground") : Color("MutedText"))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("day-pill-\(index)")
                 .disabled(isFuture)
                 .opacity(isFuture ? 0.4 : 1)
                 .accessibilityAddTraits(isSelected ? [.isSelected] : [])

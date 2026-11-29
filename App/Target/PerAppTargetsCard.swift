@@ -42,18 +42,22 @@ struct PerAppTargetsCard: View {
         .sheet(item: $editing) { row in
             if let token = row.token {
                 AppTargetSheet(token: token)
-            } else if let name = row.demoName {
-                DemoTargetEditSheet(
-                    name: name,
-                    minutes: row.minutes
-                ) { newMinutes in
-                    if let newMinutes {
-                        demoTargets[name] = newMinutes
-                    } else {
-                        demoTargets.removeValue(forKey: name)
+            } else {
+                #if DEBUG
+                if let name = row.demoName {
+                    DemoTargetEditSheet(
+                        name: name,
+                        minutes: row.minutes
+                    ) { newMinutes in
+                        if let newMinutes {
+                            demoTargets[name] = newMinutes
+                        } else {
+                            demoTargets.removeValue(forKey: name)
+                        }
                     }
+                    .presentationDetents([.medium])
                 }
-                .presentationDetents([.medium])
+                #endif
             }
         }
         .onAppear {
@@ -97,11 +101,15 @@ struct PerAppTargetsCard: View {
                 Label(token)
                     .font(.subheadline)
                     .foregroundStyle(Color("PrimaryText"))
-            } else if let name = row.demoName, let app = DemoData.apps.first(where: { $0.name == name }) {
-                DemoTile(position: app.paletteIndex, initials: app.initials, size: 28)
-                Text(name)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color("PrimaryText"))
+            } else {
+                #if DEBUG
+                if let name = row.demoName, let app = DemoData.apps.first(where: { $0.name == name }) {
+                    DemoTile(position: app.paletteIndex, initials: app.initials, size: 28)
+                    Text(name)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color("PrimaryText"))
+                }
+                #endif
             }
             Spacer()
             Text(DurationFormat.short(minutes: row.minutes))
@@ -121,6 +129,18 @@ struct PerAppTargetsCard: View {
             .buttonStyle(.borderless)
         }
         .padding(16)
+        .accessibilityIdentifier(rowIdentifier(row))
+    }
+
+    /// The row's stable identifier: the demo name, or the token's hash.
+    private func rowIdentifier(_ row: TargetRow) -> String {
+        if let name = row.demoName {
+            return "target-row-\(name)"
+        }
+        if let token = row.token {
+            return "target-row-token-\(token.hashValue)"
+        }
+        return "target-row"
     }
 
     private func remove(_ row: TargetRow) {

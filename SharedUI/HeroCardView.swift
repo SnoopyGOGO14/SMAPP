@@ -30,6 +30,7 @@ public struct HeroCardView: View {
                     // Z2: at accessibility sizes this wraps to a second
                     // line — never truncates.
                     Text("of \(DurationFormat.short(minutes: allowance))\(captionSuffix)")
+                        .accessibilityIdentifier("hero-of")
                         .font(.subheadline)
                         .foregroundStyle(Color("SecondaryText"))
                         .lineLimit(2)
@@ -92,6 +93,7 @@ public struct HeroCardView: View {
         )
         return HStack(spacing: 6) {
             Text(parts.word)
+                .accessibilityIdentifier("hero-status")
                 .foregroundStyle(fill)
             Text("· " + parts.remainder)
                 .foregroundStyle(Color("SecondaryText"))

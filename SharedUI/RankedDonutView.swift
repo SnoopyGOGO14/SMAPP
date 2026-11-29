@@ -142,6 +142,7 @@ struct RankedDonutView: View {
     private var centre: some View {
         VStack(spacing: 2) {
             Text(centreLines.label)
+                .accessibilityIdentifier("summary-centre-top")
                 .font(SummaryFonts.display(10, weight: .medium))
                 .tracking(2)
                 .textCase(.uppercase)

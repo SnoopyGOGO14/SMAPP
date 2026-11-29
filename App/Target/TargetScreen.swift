@@ -119,6 +119,8 @@ struct TargetScreen: View {
                         customMinutes = value
                     }
                     .buttonStyle(.preset(isSelected(preset: preset)))
+                    .accessibilityIdentifier("target-preset-\(preset)")
+                    .accessibilityAddTraits(isSelected(preset: preset) ? [.isSelected] : [])
                     .animation(.easeInOut(duration: 0.3), value: isSelected(preset: preset))
                 }
             }
@@ -139,10 +141,10 @@ struct TargetScreen: View {
     }
 
     private var stepperLabel: String {
+        // Test 13/honesty: the label reflects the stored target in demo
         #if DEBUG
-        // V7: demo shows the demo figure ("3h a day"), not "No target".
-        if DemoMode.isEnabled {
-            return "3h a day"
+        if DemoMode.isEnabled, let target = appState.targetMinutes {
+            return DurationFormat.short(minutes: target) + " a day"
         }
         #endif
         return appState.targetMinutes.map { DurationFormat.short(minutes: $0) } ?? "No target"
@@ -168,10 +170,12 @@ struct TargetScreen: View {
 
     private var zonePreviewLine: String {
         #if DEBUG
-        // W10: demo shows its own coherent caption — never "No target
-        // set" beneath the demo stepper's "3h a day".
+        // W10/test 9: the demo caption follows the stored target (the
+        // AppState default of 180 keeps it coherent on first launch).
         if DemoMode.isEnabled {
-            return "Amber from 2h 15m of 3h a day"
+            let target = appState.targetMinutes ?? 180
+            let amberAt = Int((Double(target) * appState.settings.amberFraction).rounded())
+            return "Amber from \(DurationFormat.short(minutes: amberAt)) of \(DurationFormat.short(minutes: target)) a day"
         }
         #endif
         guard let target = appState.targetMinutes else { return "No target set" }

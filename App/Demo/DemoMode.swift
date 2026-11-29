@@ -122,6 +122,15 @@ enum DemoMode {
         #endif
     }
 
+    /// Part 2.2: live-path captures skip onboarding once (debug).
+    static var skipOnboarding: Bool {
+        #if DEBUG
+        return parsed.skipOnboarding
+        #else
+        return false
+        #endif
+    }
+
     /// "end" scrolls the screen to its bottom (X9's capture).
     static var scroll: String? {
         #if DEBUG

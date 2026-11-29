@@ -31,6 +31,12 @@ final class AppState {
     let settings = SharedSettings()
 
     init() {
+        #if DEBUG
+        // Part 2.2: live-path captures skip onboarding once.
+        if DemoMode.skipOnboarding {
+            settings.onboardingCompleted = true
+        }
+        #endif
         showOnboarding = !settings.onboardingCompleted
         load()
     }
