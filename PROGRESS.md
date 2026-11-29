@@ -9,6 +9,36 @@ device** (all Screen Time behaviour). Device gates A to D stay open.
 November, commit named in `ci-logs/STATUS.txt` (last four lines:
 build, device-compile, uitests, screens).
 
+## 29–30 November — alerts, each on its own switch (owner's request)
+
+Plan agreed with the owner first; reference: `docs/alerts.md`.
+
+- **Settings → Alerts**, seven standard switches: Limit alerts
+  (75/100, the master — the same switch as the Target tab's, renamed
+  from "Zone alerts"), Extra steps (50/90), Over-target reminders
+  (125/150), Per-app alerts, Alert sound (on by default), Break
+  through Focus (time-sensitive), Block apps at the limit (with
+  "Unblock until tomorrow / next week").
+- **Rules in `Core.AlertPlan`** (pure): which steps alert under which
+  switches, the wording, per-app event names and ledger, when the
+  block applies, day/week intervals. 8 new unit tests — 147 pass.
+- **Scheduler**: a 90% event with extra steps, one event per app
+  target with per-app alerts; any restart lifts the block.
+- **UsageMonitor** now imports ManagedSettings (the block) — the
+  preflight allow-list was widened for it, deliberately. It applies
+  the shield at 100%+, lifts it when a new day or week starts, and
+  posts per-app banners once per app per day.
+- **Capability**: Time Sensitive Notifications added to the app's
+  entitlements (`docs/portal-steps.md` step 5; removable, see
+  `docs/alerts.md` limit 3).
+- **Evidence** (commit `dd01bc5`): build + device-compile debug and
+  release green; 25 of 25 UI tests (4 new, `AlertSwitchesUITests`).
+- **Unverified on device**: any banner arriving, its sound, Focus
+  breakthrough, the block appearing and lifting — checks A12a–A12f in
+  `docs/device-checks.md`. Two limits are Apple's: a per-app banner
+  cannot name the app, and the block screen is the standard one until
+  the custom-shield extensions are added (`docs/later.md`).
+
 ## Run of 29 November — 14-PROVE-IT-WORKS.md closed (Claude, while GLM was away)
 
 GLM had finished Part 1 and written the 13 tests (4 passing). The rest:

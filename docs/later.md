@@ -18,3 +18,15 @@ trigger fires. 27 November 2026.
 | Space Grotesk font, app icon, name | DECISIONS rows 1–2 + the asset work | the owner's answers |
 | App Store submission | `docs/release.md` (16 steps) | a green device build |
 | `[screens-all]` full-manifest capture run | screens.yml's full tier | the cloud returning + a green build |
+
+## Custom block screen (held until the first run on an iPhone)
+
+The block at the limit (`docs/alerts.md`) uses Apple's standard shield.
+A custom one — our wording, and an "Ignore for 15 minutes" button —
+needs two more extension targets: `ShieldConfigurationExtension` (the
+text and buttons) and `ShieldActionExtension` (what the buttons do;
+"ignore" clears the shield and schedules a 15-minute activity whose
+end re-applies it). Each new target is another App ID and profile for
+the cloud signing, so it waits until the three existing targets have
+installed once.
+

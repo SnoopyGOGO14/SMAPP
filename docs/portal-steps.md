@@ -27,7 +27,9 @@ For each of these identifiers, repeat:
    - `com.YOURORG.socialtimemonitor.UsageReport`
    - `com.YOURORG.socialtimemonitor.UsageMonitor`
 5. Capabilities: tick **Family Controls** (this is the Development
-   capability) — the App Group is attached in step 2
+   capability) — the App Group is attached in step 2. For the main
+   app ID only, also tick **Time Sensitive Notifications** (the
+   "Break through Focus" switch, `docs/alerts.md`)
 6. Continue → Register
 
 ## 2. Register the App Group and attach it to all three IDs

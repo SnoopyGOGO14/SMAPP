@@ -8,8 +8,8 @@ Written 17 November 2026, 23:20 UK time; updated after each run. Read this first
 while GLM was unavailable (GLM had done Part 1 and written the tests).
 
 - **Proven in the cloud:** simulator build + Core unit tests; device
-  architecture compile, debug and release; 21 of 21 UI tests (13 demo,
-  8 on the real app, `UITests/`); the full capture manifest plus six
+  architecture compile, debug and release; 25 of 25 UI tests (13 demo,
+  12 on the real app, `UITests/`); the full capture manifest plus six
   live captures. All on `ci-logs` (`STATUS.txt`,
   `uitests/SUMMARY.txt`, `screenshots/NOTE.txt`).
 - **Six live-path faults found by running the real app, all fixed:**
@@ -21,6 +21,11 @@ while GLM was unavailable (GLM had done Part 1 and written the tests).
   do not leak state into each other; `build.yml` and `device.yml` now
   append to `STATUS.txt` instead of replacing it; `gh run list -R
   SnoopyGOGO14/SMAPP` shows runs directly (the repo is public).
+- **Alerts (added 29–30 November at the owner's request):** every
+  alert type has its own switch in Settings → Alerts, including a
+  block at the limit. Read `docs/alerts.md` before touching
+  `Core.AlertPlan`, `MonitoringScheduler` or `UsageMonitor`. Held for
+  later: the custom block screen (`docs/later.md`).
 - **Nothing left that the cloud can prove.** The next step is the
   owner's: Developer Program membership, then `docs/owner-steps.md`
   (four secrets → `[device]` run → install → Diagnostics report →

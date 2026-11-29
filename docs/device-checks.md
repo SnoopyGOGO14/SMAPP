@@ -40,6 +40,12 @@ check order.
 | --- | --- | --- | --- |
 | A11 | Chart baseline with real data | Open App detail on a week with mixed days: every bar rises from one shared baseline at the bottom; short days do not float; only over-target days cross the dashed line | |
 | A12 | One alert per line, per day | Switch alerts on, use an app past 75%, receive the alert; then force-quit and reopen the app several times — the 75% alert must not repeat (100% still arrives once when crossed) | |
+| A12a | Extra steps | Settings → Alerts: Limit alerts and Extra steps on, a short target (e.g. 20m). Banners arrive at about 50% and 90% as well as 75% and 100%, each once | |
+| A12b | Over-target reminders | Over-target reminders on; keep using past the target: one banner at about 125%, one at 150% | |
+| A12c | Per-app alert | Give one app its own short target, Per-app alerts on: "One of your apps has reached its own target" arrives once that day; the Apps tab shows which | |
+| A12d | Sound and Focus | Alert sound off → the next banner is silent. Break through Focus on, a Focus mode active → the banner still shows (marked Time Sensitive). Off → it waits in the Notification Centre | |
+| A12e | Block at the limit | Block apps at the limit on, pass the target: opening a monitored app shows Apple's "restricted" screen. Settings → Alerts → "Unblock until tomorrow" lifts it and it stays lifted today | |
+| A12f | Block lifts by itself | Leave the block applied overnight: after midnight the apps open again (weekly mode: at the week's first day) | |
 | A13 | Weekly mode totals the calendar week | Set a weekly target and week start day; Home's total over the week must match Settings › Screen Time for the same Monday-to-Sunday span, not the last seven days | |
 | A17 | Time-zone accrual | Change the device time zone mid-day (or note it while travelling): the day's threshold boundary follows the schedule's start time zone, not local midnight — record which the totals follow | |
 | A18 | Web-domain monitoring (if enabled) | Select youtube.com in the picker; watch in a normal Safari tab → the domain row accrues; repeat in a Private tab → it must not | |

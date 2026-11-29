@@ -14,11 +14,15 @@ kinds of evidence, all from GitHub's Mac (Xcode 26.6):
 2. **The real app runs** (no sample data) in the simulator: first
    launch, onboarding, the empty states and the access banner — six
    live captures, the process alive after each.
-3. **21 automated UI tests pass** — 13 tap through the demo screens
+3. **25 automated UI tests pass** — 13 tap through the demo screens
    (tabs, rows, period tabs, day focus, target sheet, switches,
-   onboarding, persistence) and 8 drive the real app (L1–L8: first
+   onboarding, persistence) and 12 drive the real app (L1–L8: first
    launch, empty states, target, daily/weekly conversion, master
-   switch, Settings, Diagnostics, amber point, relaunch).
+   switch, Settings, Diagnostics, amber point, relaunch; A1–A4: the
+   alert switches).
+4. **Alerts, each on its own switch** (30 November, at the owner's
+   request): Settings → Alerts — `docs/alerts.md` says what each does
+   and what is proven.
 
 Running the real app found six faults that screenshots of the demo
 could never show; all six are fixed (`docs/first-run-trace.md` §5.6).
@@ -101,7 +105,7 @@ iPhone can settle (everything Screen Time).
 | R6 | Overall target, daily or weekly | behaves (*live*: stores, converts 2h a day ↔ 14h a week, survives relaunch — L3, L4; demo tests 9, 13) + tested |
 | R7 | Colour zones green/amber/orange-red | behaves (demo: a 2h target turns Home to "Over target", test 9; *live*: the amber point moves the caption and persists, L8) + tested |
 | R8 | Weekly average logic | tested |
-| R9 | Zone alerts at 75%/100% | compiles (device architecture too); unverified on device |
+| R9 | Alerts, each on its own switch (limit 75/100, extra steps 50/90, over-target 125/150, per-app, sound, break through Focus, block apps at the limit) — `docs/alerts.md` | tested (rules) + behaves (*live*: every switch, the master gate, the block's release, across a relaunch — A1–A4) + compiles for the device; a banner or block actually firing is unverified on device |
 | R10 | Privacy: everything on the phone | compiles; privacy manifest + documents written |
 | R11 | One-minute setup with presets | behaves (*live*: first launch opens card 1, the last card stores the target and lands on Home — L1, L7; demo test 12); the permission prompt unverified on device |
 | R12 | Access health check + banner | behaves (*live*: the banner shows above the title without covering it, Settings reads "Off" / "Needs access" — L2, L6); granting access unverified on device |
