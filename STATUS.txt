@@ -1,2 +1,3 @@
 build: 543a3b826db73c62583474c5a21bc31a47d11649 success 1m run:50
 device-compile: 543a3b826db73c62583474c5a21bc31a47d11649 debug=success release=success run:50
+uitests: 543a3b826db73c62583474c5a21bc31a47d11649 success run:4
