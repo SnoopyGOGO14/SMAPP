@@ -91,11 +91,12 @@ final class ProveItWorksUITests: XCTestCase {
         launchDemo("-screen", "detail")
         let sw = app.switches["detail-monitor-switch"].firstMatch
         XCTAssertTrue(sw.waitForExistence(timeout: 5))
-        let before = sw.value
+        // XCUIElement.value is Any? — compare as strings.
+        let before = sw.value as? String
         sw.tap()
-        XCTAssertNotEqual(sw.value, before)
+        XCTAssertNotEqual(sw.value as? String, before)
         sw.tap()
-        XCTAssertEqual(sw.value, before)
+        XCTAssertEqual(sw.value as? String, before)
     }
 
     // 7. Summary card focus: centre shows the app, tap again clears.
