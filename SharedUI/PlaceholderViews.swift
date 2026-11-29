@@ -33,3 +33,23 @@ public struct NoTimeRecordedView: View {
             .accessibilityElement(children: .combine)
     }
 }
+
+/// A one-line note in a card, for a page with nothing to draw yet
+/// (Summary with no apps chosen — the live capture was a blank page).
+public struct EmptyNoteCard: View {
+    let text: String
+
+    public init(text: String) {
+        self.text = text
+    }
+
+    public var body: some View {
+        Text(text)
+            .font(.subheadline)
+            .foregroundStyle(Color("SecondaryText"))
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(24)
+            .background(Color("Card"), in: RoundedRectangle(cornerRadius: 24))
+    }
+}

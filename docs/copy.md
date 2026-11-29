@@ -7,49 +7,48 @@ then run the script to regenerate this page.
 | Text | Where |
 | --- | --- |
 | a day | `App/Onboarding/OnboardingFlow.swift:125` |
-| Add or remove apps | `App/Target/SettingsScreen.swift:108` |
-| Alerts paused: under test | `App/Target/SettingsScreen.swift:100` |
-| Choose apps | `App/Home/HomeScreen.swift:157` |
+| Add or remove apps | `App/Target/SettingsScreen.swift:114` |
+| Alerts paused: under test | `App/Target/SettingsScreen.swift:106` |
+| Choose apps | `App/Home/HomeScreen.swift:161` |
 | Choose my own | `App/Onboarding/OnboardingFlow.swift:141` |
 | Continue | `App/Onboarding/OnboardingFlow.swift:28` |
 | Copy report | `App/Diagnostics/DiagnosticsScreen.swift:188` |
 | Daily | `App/Target/TargetScreen.swift:28` |
-| Daily target | `App/Demo/DemoDetailScreen.swift:136; App/Detail/AppTargetSheet.swift:21` |
+| Daily target | `App/Demo/DemoDetailScreen.swift:145; App/Detail/AppTargetSheet.swift:21` |
 | Demo values (no live report) | `App/Diagnostics/DiagnosticsScreen.swift:104` |
-| Diagnostics (Gate A checklist) | `App/Target/SettingsScreen.swift:126` |
+| Diagnostics (Gate A checklist) | `App/Target/SettingsScreen.swift:132` |
 | Diagnostics test | `App/Diagnostics/DiagnosticsSupport.swift:68` |
-| Edit | `App/Target/PerAppTargetsCard.swift:118` |
-| Everything stays on this phone. No account, no server, no analytics. Your usage figures never leave it. | `App/Target/SettingsScreen.swift:144` |
+| Edit | `App/Target/PerAppTargetsCard.swift:119` |
+| Everything stays on this phone. No account, no server, no analytics. Your usage figures never leave it. | `App/Target/SettingsScreen.swift:150` |
 | EXT report | `SharedUI/DiagnosticsViews.swift:49` |
 | Figures are approximate — open the app for the accurate total. | `UsageMonitor/UsageMonitor.swift:132` |
 | If you can read this, local notifications work. | `App/Diagnostics/DiagnosticsSupport.swift:69` |
 | Mode | `App/Target/TargetScreen.swift:27` |
-| Monitor | `App/Demo/DemoDetailScreen.swift:68; App/Detail/AppDetailScreen.swift:42` |
+| Monitor | `App/Demo/DemoDetailScreen.swift:75; App/Detail/AppDetailScreen.swift:42` |
 | Monitoring | `App/Target/SettingsScreen.swift:74; App/Target/TargetScreen.swift:38` |
-| No apps chosen | `App/Home/HomeScreen.swift:154` |
+| No apps chosen | `App/Home/HomeScreen.swift:158` |
 | No per-app targets | `App/Target/PerAppTargetsCard.swift:28` |
 | No time recorded | `SharedUI/PlaceholderViews.swift:29` |
 | Not running | `App/Target/SettingsScreen.swift:79` |
-| Paused | `App/Home/HomeScreen.swift:144` |
-| Privacy | `App/Target/SettingsScreen.swift:140` |
-| Remove | `App/Target/PerAppTargetsCard.swift:124` |
-| Remove target | `App/Demo/DemoDetailScreen.swift:153; App/Target/PerAppTargetsCard.swift:200; App/Detail/AppTargetSheet.swift:43` |
+| Paused | `App/Home/HomeScreen.swift:148` |
+| Privacy | `App/Target/SettingsScreen.swift:146` |
+| Remove | `App/Target/PerAppTargetsCard.swift:125` |
+| Remove target | `App/Demo/DemoDetailScreen.swift:162; App/Detail/AppTargetSheet.swift:43; App/Target/PerAppTargetsCard.swift:203` |
 | Restart | `App/Diagnostics/DiagnosticsScreen.swift:134` |
-| Running | `App/Target/SettingsScreen.swift:88` |
-| Save | `App/Target/PerAppTargetsCard.swift:195; App/Detail/AppTargetSheet.swift:50` |
+| Running | `App/Target/SettingsScreen.swift:93` |
+| Save | `App/Demo/DemoDetailScreen.swift:166; App/Detail/AppTargetSheet.swift:50; App/Target/PerAppTargetsCard.swift:198` |
 | Screen Time access | `App/Target/SettingsScreen.swift:61` |
 | Send test alert (10 s) | `App/Diagnostics/DiagnosticsScreen.swift:173` |
-| Set a target | `App/Home/HomeScreen.swift:29; App/Onboarding/OnboardingFlow.swift:111` |
+| Set a target | `App/Onboarding/OnboardingFlow.swift:111; App/Home/HomeScreen.swift:31` |
 | Settings | `App/Target/TargetScreen.swift:64` |
 | Start stopwatch | `App/Diagnostics/DiagnosticsScreen.swift:128` |
 | Start the stopwatch, then watch the rows below fill in. | `App/Diagnostics/DiagnosticsScreen.swift:125` |
 | Stop | `App/Diagnostics/DiagnosticsScreen.swift:143` |
 | Summary | `App/Summary/SummaryScreen.swift:75` |
 | Target | `App/Target/TargetScreen.swift:22` |
-| Target 1h a day · Change | `App/Demo/DemoDetailScreen.swift:31` |
-| TikTok | `App/Demo/DemoDetailScreen.swift:52; App/Detail/AppDetailScreen.swift:65` |
+| TikTok | `App/Demo/DemoDetailScreen.swift:58; App/Detail/AppDetailScreen.swift:65` |
 | Timing… tap Stop when the rows are drawn. | `App/Diagnostics/DiagnosticsScreen.swift:140` |
-| Today | `App/Home/HomeScreen.swift:81` |
+| Today | `App/Home/HomeScreen.swift:85` |
 | Try again | `App/Target/SettingsScreen.swift:82` |
 | Week starts on | `App/Target/SettingsScreen.swift:41; App/Target/SettingsScreen.swift:44` |
 | Weekly | `App/Target/TargetScreen.swift:29` |
