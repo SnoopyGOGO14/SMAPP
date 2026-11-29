@@ -41,13 +41,20 @@ final class LiveAppUITests: XCTestCase {
     // the access banner; all three tabs open.
     func testL2EmptyHomeAndTabs() {
         launchLive("-skipOnboarding")
-        XCTAssertTrue(app.staticTexts["Today"].firstMatch.waitForExistence(timeout: 8))
+        let title = app.staticTexts["Today"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 8))
         XCTAssertTrue(app.staticTexts["No apps chosen"].firstMatch.exists)
+        // The banner sits above the title, never over it.
+        let banner = app.otherElements["access-banner"].firstMatch
+        XCTAssertTrue(banner.waitForExistence(timeout: 3))
+        XCTAssertFalse(banner.frame.intersects(title.frame), "the banner does not cover the title")
         XCTAssertTrue(text(containing: "Screen Time access is off").waitForExistence(timeout: 3),
                       "the banner says why there are no figures")
         let tabBar = app.tabBars.firstMatch
         tabBar.buttons["Summary"].tap()
         XCTAssertTrue(app.staticTexts["Summary"].firstMatch.waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["summary-empty"].firstMatch.exists,
+                      "Summary explains the empty page")
         tabBar.buttons["Target"].tap()
         XCTAssertTrue(app.staticTexts["Target"].firstMatch.waitForExistence(timeout: 3))
         tabBar.buttons["Apps"].tap()
@@ -117,6 +124,8 @@ final class LiveAppUITests: XCTestCase {
         link.tap()
         XCTAssertTrue(app.staticTexts["Screen Time access"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["No per-app targets"].firstMatch.exists)
+        XCTAssertEqual(app.staticTexts["monitoring-status"].firstMatch.label, "Needs access",
+                       "the status row is honest without access")
         let diagnostics = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Diagnostics (Gate A checklist)")
         ).firstMatch

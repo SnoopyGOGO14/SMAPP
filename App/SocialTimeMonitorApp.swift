@@ -75,8 +75,9 @@ struct SocialTimeMonitorApp: App {
     /// Home/All apps/Target in demo mode, with the access banner only in
     /// the noaccess state (Part 2).
     private var demoRoot: some View {
-        ZStack(alignment: .top) {
-            RootTabs(initialTab: tabForScreen(DemoMode.screen))
+        // The banner sits above the tabs and takes its own space —
+        // overlaid, it covered every page title (live capture, 29 Nov).
+        VStack(spacing: 0) {
             if DemoMode.state == .noaccess {
                 AccessBanner(
                     message: "Screen Time access is off",
@@ -85,6 +86,7 @@ struct SocialTimeMonitorApp: App {
                 )
                 .padding(.horizontal, 20)
             }
+            RootTabs(initialTab: tabForScreen(DemoMode.screen))
         }
         .environment(appState)
         .background(Color("Ground").ignoresSafeArea())
@@ -127,12 +129,8 @@ struct SocialTimeMonitorApp: App {
     }
 
     private var mainContent: some View {
-        ZStack(alignment: .top) {
-            if appState.showOnboarding {
-                OnboardingFlow()
-            } else {
-                RootTabs(initialTab: liveInitialTabForRun)
-            }
+        // The banner sits above the tabs and takes its own space.
+        VStack(spacing: 0) {
             #if DEBUG
             if !DemoMode.isEnabled && appState.showAccessBanner {
                 AccessBanner(
@@ -152,6 +150,11 @@ struct SocialTimeMonitorApp: App {
                 .padding(.horizontal, 20)
             }
             #endif
+            if appState.showOnboarding {
+                OnboardingFlow()
+            } else {
+                RootTabs(initialTab: liveInitialTabForRun)
+            }
         }
         .environment(appState)
         .background(Color("Ground").ignoresSafeArea())

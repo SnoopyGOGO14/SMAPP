@@ -84,10 +84,16 @@ struct SettingsScreen: View {
                                 }
                                 .buttonStyle(.primaryActionCompact)
                             }
+                        } else if let reason = monitoringIdleReason {
+                            Text(reason)
+                                .font(.subheadline)
+                                .foregroundStyle(Color("SecondaryText"))
+                                .accessibilityIdentifier("monitoring-status")
                         } else {
                             Text("Running")
                                 .font(.subheadline)
                                 .foregroundStyle(Color.green)
+                                .accessibilityIdentifier("monitoring-status")
                         }
                     }
                     .padding(16)
@@ -161,4 +167,16 @@ struct SettingsScreen: View {
         }
     }
 
+    /// Why monitoring is not running, or nil when it is — the row used
+    /// to say "Running" with access off and nothing chosen.
+    private var monitoringIdleReason: String? {
+        #if DEBUG
+        if DemoMode.isEnabled { return nil }
+        #endif
+        if !appState.monitoringEnabled { return "Paused" }
+        if !appState.hasAccess { return "Needs access" }
+        if appState.enabledTokens.isEmpty { return "No apps chosen" }
+        if appState.targetMinutes == nil { return "No target set" }
+        return nil
+    }
 }

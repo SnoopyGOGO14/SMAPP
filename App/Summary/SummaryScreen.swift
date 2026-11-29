@@ -221,7 +221,25 @@ struct SummaryScreen: View {
     }
     #endif
 
+    /// With no apps chosen there is nothing to rank — say so instead
+    /// of drawing an empty report (the live capture was a blank page).
+    @ViewBuilder
     private var liveReport: some View {
+        if appState.orderedTokens.isEmpty {
+            Text("No apps chosen yet. Choose them on the Apps tab.")
+                .font(.subheadline)
+                .foregroundStyle(Color("SecondaryText"))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(24)
+                .background(Color("Card"), in: RoundedRectangle(cornerRadius: 24))
+                .accessibilityIdentifier("summary-empty")
+        } else {
+            liveReportView
+        }
+    }
+
+    private var liveReportView: some View {
         let count = max(appState.orderedTokens.count, 1)
         return DeviceActivityReport(
             .summary,

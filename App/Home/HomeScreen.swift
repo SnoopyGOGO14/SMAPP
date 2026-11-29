@@ -32,7 +32,6 @@ struct HomeScreen: View {
                             NotificationCenter.default.post(name: AppState.openTargetTab, object: nil)
                         }
                         .buttonStyle(.primaryAction)
-                        .padding(.horizontal, 20)
                     }
                 } else {
                     pausedCard

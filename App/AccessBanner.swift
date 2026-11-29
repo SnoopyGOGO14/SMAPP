@@ -15,15 +15,17 @@ struct AccessBanner: View {
                 .font(.footnote)
                 .foregroundStyle(Color("PrimaryText"))
                 .frame(maxWidth: .infinity, alignment: .leading)
+            // Compact and only as wide as it needs: the full-size
+            // primary button dwarfed the message.
             Button(actionTitle, action: action)
-                .font(.footnote.weight(.semibold))
-                .buttonStyle(.primaryAction)
-                .controlSize(.small)
+                .buttonStyle(.primaryActionCompact)
+                .frame(width: 112)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(Color("Card"), in: RoundedRectangle(cornerRadius: 16))
         .padding(.top, 4)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("access-banner")
     }
 }

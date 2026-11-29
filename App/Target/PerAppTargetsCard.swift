@@ -28,6 +28,7 @@ struct PerAppTargetsCard: View {
                 Text("No per-app targets")
                     .font(.footnote)
                     .foregroundStyle(Color("SecondaryText"))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(16)
             } else {
                 ForEach(rows) { row in
