@@ -32,6 +32,10 @@ final class AppState {
 
     init() {
         #if DEBUG
+        // UI tests: each launch with -resetState starts clean.
+        if DemoMode.resetState {
+            settings.defaults.removePersistentDomain(forName: AppGroupConfig.groupID)
+        }
         // Part 2.2: live-path captures skip onboarding once.
         if DemoMode.skipOnboarding {
             settings.onboardingCompleted = true

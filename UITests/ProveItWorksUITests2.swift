@@ -14,7 +14,8 @@ final class ProveItWorksUITests2: XCTestCase {
     }
 
     private func launchDemo(_ args: String...) {
-        app.launchArguments = ["-demo"] + args
+        // -resetState: every test starts from a fresh install's settings.
+        app.launchArguments = ["-demo", "-resetState"] + args
         app.launch()
     }
 
@@ -109,6 +110,8 @@ final class ProveItWorksUITests2: XCTestCase {
         launchDemo("-screen", "target")
         app.buttons["target-preset-120"].firstMatch.tap()
         app.terminate()
+        // The relaunch keeps what was stored (no reset this time).
+        app.launchArguments = ["-demo", "-screen", "target"]
         app.launch()
 
         let selected = app.buttons["target-preset-120"].firstMatch

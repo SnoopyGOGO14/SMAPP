@@ -131,6 +131,15 @@ enum DemoMode {
         #endif
     }
 
+    /// UI tests start from a fresh install's settings (debug).
+    static var resetState: Bool {
+        #if DEBUG
+        return parsed.resetState
+        #else
+        return false
+        #endif
+    }
+
     /// "end" scrolls the screen to its bottom (X9's capture).
     static var scroll: String? {
         #if DEBUG

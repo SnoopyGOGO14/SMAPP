@@ -26,6 +26,9 @@ public struct DemoArguments: Equatable {
     public let scroll: String?
     /// Live-path capture flag (Part 2.2): skip onboarding once.
     public let skipOnboarding: Bool
+    /// Test flag: clear stored settings at launch, so each UI test
+    /// starts from a fresh install's state.
+    public let resetState: Bool
     /// Flags that carried values outside the legal sets.
     public let invalid: [String]
 
@@ -49,6 +52,7 @@ public struct DemoArguments: Equatable {
         var day: Int?
         var scroll: String?
         var skipOnboarding = false
+        var resetState = false
         var invalid: [String] = []
         var enabled = false
 
@@ -62,6 +66,9 @@ public struct DemoArguments: Equatable {
                 index += 1
             case "-skipOnboarding":
                 skipOnboarding = true
+                index += 1
+            case "-resetState":
+                resetState = true
                 index += 1
             case "-screen":
                 if let value, Self.screens.contains(value) {
@@ -135,6 +142,7 @@ public struct DemoArguments: Equatable {
             day: day,
             scroll: scroll,
             skipOnboarding: skipOnboarding,
+            resetState: resetState,
             invalid: invalid
         )
     }

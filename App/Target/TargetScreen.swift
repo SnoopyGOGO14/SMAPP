@@ -131,6 +131,11 @@ struct TargetScreen: View {
                 .onChange(of: customMinutes) { _, newValue in
                     appState.setTargetMinutes(newValue)
                 }
+                // The stepper follows a mode switch's converted figure
+                // (it used to keep the daily number in weekly mode).
+                .onChange(of: appState.targetMode) { _, _ in
+                    customMinutes = appState.targetMinutes ?? 180
+                }
 
             Text(zonePreviewLine)
                 .font(.footnote)

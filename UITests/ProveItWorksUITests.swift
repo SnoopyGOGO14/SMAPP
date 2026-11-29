@@ -14,7 +14,8 @@ final class ProveItWorksUITests: XCTestCase {
     }
 
     private func launchDemo(_ args: String...) {
-        app.launchArguments = ["-demo"] + args
+        // -resetState: every test starts from a fresh install's settings.
+        app.launchArguments = ["-demo", "-resetState"] + args
         app.launch()
     }
 
