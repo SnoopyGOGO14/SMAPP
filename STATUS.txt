@@ -3,3 +3,4 @@ device-compile: 7f9dba89825a70b7661f290e30c22f4a75aba8e1 debug=success release=s
 device: 3dac80dd2a74be89c36db138b397653f3a383281 secrets-not-set run:16
 build: 3dac80dd2a74be89c36db138b397653f3a383281 success 2m run:55
 device-compile: 3dac80dd2a74be89c36db138b397653f3a383281 debug=success release=success run:55
+uitests: 3dac80dd2a74be89c36db138b397653f3a383281 success run:10

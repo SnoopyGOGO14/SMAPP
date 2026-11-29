@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.YOURORG.socialtimemonitor'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate 'label CONTAINS "Amber from 1h 36m of 2h a day"'
+      ↪︎Find: First Match
