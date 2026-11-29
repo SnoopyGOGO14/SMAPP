@@ -20,8 +20,8 @@ kinds of evidence, all from GitHub's Mac (Xcode 26.6):
    launch, empty states, target, daily/weekly conversion, master
    switch, Settings, Diagnostics, amber point, relaunch).
 
-Running the real app found five faults that screenshots of the demo
-could never show; all five are fixed (`docs/first-run-trace.md` §5.6).
+Running the real app found six faults that screenshots of the demo
+could never show; all six are fixed (`docs/first-run-trace.md` §5.6).
 
 What is still unproven is unchanged and needs the iPhone: real Screen
 Time access, real usage figures, alerts (Gates A–D).

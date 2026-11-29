@@ -20,8 +20,8 @@ secrets — it now stops cleanly (later steps skipped, `STATUS.txt` line
 than replacing the file.
 
 **Part 2 — the real app starts.** Six live captures (no `-demo`), the
-process alive after each, viewed one by one. Running it found five
-faults the demo could not show — all fixed and re-captured:
+process alive after each, viewed one by one. Running it found six
+faults the demo could not show — all fixed and re-run:
 
 1. The access banner covered every page title → it sits above the
    tabs in its own space, with a compact button.
@@ -31,6 +31,8 @@ faults the demo could not show — all fixed and re-captured:
 4. The target stepper kept the daily figure after a switch to weekly
    → it follows the converted figure.
 5. The empty per-app targets card was narrow → full width.
+6. The Target caption ignored a new amber point until relaunch (L8
+   caught it) → the amber point is observed app state.
 
 **Part 3 — UI tests: 21 of 21 (behaves).** The 13 demo tests, fixes
 (3.4) — app unless the test was wrong:

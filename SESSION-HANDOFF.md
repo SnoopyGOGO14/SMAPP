@@ -12,7 +12,7 @@ while GLM was unavailable (GLM had done Part 1 and written the tests).
   8 on the real app, `UITests/`); the full capture manifest plus six
   live captures. All on `ci-logs` (`STATUS.txt`,
   `uitests/SUMMARY.txt`, `screenshots/NOTE.txt`).
-- **Five live-path faults found by running the real app, all fixed:**
+- **Six live-path faults found by running the real app, all fixed:**
   `docs/first-run-trace.md` §5.6.
 - **Working rules learnt this run:** a push while a tagged run is in
   flight cancels it (concurrency groups) — wait for `ci-logs` first;

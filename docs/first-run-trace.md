@@ -113,3 +113,6 @@ Found by running it and fixed the same day:
 4. After a daily/weekly switch the target stepper kept the old
    figure — it now follows the converted one.
 5. The empty per-app targets card was narrower than its neighbours.
+6. Changing the amber point in Settings left the Target caption on
+   the old figure until a relaunch (test L8 caught it) — the amber
+   point is now observed app state.
