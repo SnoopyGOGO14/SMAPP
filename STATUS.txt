@@ -1,2 +1,1 @@
-build: e3f4e363ff60e55cb53c931ba5736d9ff3a16008 success 2m run:47
-device-compile: e3f4e363ff60e55cb53c931ba5736d9ff3a16008 debug=success release=failure run:47
+uitests: e3f4e363ff60e55cb53c931ba5736d9ff3a16008 success run:1
