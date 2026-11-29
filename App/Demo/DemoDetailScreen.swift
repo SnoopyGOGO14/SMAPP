@@ -10,6 +10,10 @@ struct DemoDetailScreen: View {
 
     @State private var period: DemoMode.DemoPeriod
     @State private var showTargetSheet = false
+    /// The sample target and switch respond to taps (UI tests 5, 6).
+    @State private var targetMinutes = 60
+    @State private var monitored = true
+    @Environment(\.dismiss) private var dismiss
     private let demoFocus: Int?
 
     init() {
@@ -23,12 +27,12 @@ struct DemoDetailScreen: View {
             VStack(alignment: .leading, spacing: 12) {
                 periodSwitch
 
-                AppDetailCardView(configuration: DemoData.appDetail(period: period), initialFocus: demoFocus)
+                AppDetailCardView(configuration: DemoData.appDetail(period: period, targetMinutes: targetMinutes), initialFocus: demoFocus)
 
                 Button {
                     showTargetSheet = true
                 } label: {
-                    Text("Target 1h a day · Change")
+                    Text("Target \(DurationFormat.short(minutes: targetMinutes)) a day · Change")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color("PrimaryText"))
                         .frame(maxWidth: .infinity, minHeight: 52)
@@ -43,6 +47,8 @@ struct DemoDetailScreen: View {
         // between the bar and the tabs — inline mode removes it; X7's
         // 12 pt margin then holds.
         .navigationBarTitleDisplayMode(.inline)
+        // One back chevron: ours, which returns to Home when pushed.
+        .navigationBarBackButtonHidden(true)
         .contentMargins(.top, 12, for: .scrollContent)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -57,6 +63,7 @@ struct DemoDetailScreen: View {
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 Button {
+                    dismiss()
                 } label: {
                     Image(systemName: "chevron.left")
                         .font(.body.weight(.medium))
@@ -65,7 +72,7 @@ struct DemoDetailScreen: View {
                 .accessibilityLabel("Back")
             }
             ToolbarItem(placement: .navigationBarTrailing) {
-                Toggle("Monitor", isOn: .constant(true))
+                Toggle("Monitor", isOn: $monitored)
                     .accessibilityIdentifier("detail-monitor-switch")
                     .toggleStyle(.switch)
                     .tint(.green)
@@ -74,7 +81,7 @@ struct DemoDetailScreen: View {
         }
         .onAppear { DemoMarker.mark("detail") }
         .sheet(isPresented: $showTargetSheet) {
-            DemoTargetSheet()
+            DemoTargetSheet(target: $targetMinutes)
                 .presentationDetents([.medium])
         }
     }
@@ -127,8 +134,10 @@ struct DemoDetailScreen: View {
     }
 }
 
-/// The per-app target sheet over demo detail (read-only sample).
+/// The per-app target sheet over demo detail (sample; Save updates the screen).
 private struct DemoTargetSheet: View {
+    @Binding var target: Int
+    @Environment(\.dismiss) private var dismiss
     @State private var minutes = 60
 
     var body: some View {
@@ -153,8 +162,15 @@ private struct DemoTargetSheet: View {
             Text("Remove target")
                 .font(.subheadline)
                 .foregroundStyle(Color.red)
+
+            Button("Save") {
+                target = minutes
+                dismiss()
+            }
+            .buttonStyle(.primaryAction)
         }
         .padding(24)
+        .onAppear { minutes = target }
     }
 }
 #endif

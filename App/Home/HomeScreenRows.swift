@@ -24,6 +24,8 @@ extension HomeScreen {
         } report: {
             AppRowReportView(configuration: DemoData.appRow(app))
         }
+        .contentShape(Rectangle())
+        .onTapGesture { showDemoDetail = true }
         .accessibilityIdentifier("home-row-\(demoRowIndex(of: app))")
     }
 

@@ -38,6 +38,12 @@ final class AppState {
         }
         #endif
         showOnboarding = !settings.onboardingCompleted
+        #if DEBUG
+        // The demo onboarding screen always opens, whatever is stored.
+        if DemoMode.isEnabled && DemoMode.screen == "onboarding" {
+            showOnboarding = true
+        }
+        #endif
         load()
     }
 

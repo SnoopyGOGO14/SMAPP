@@ -29,7 +29,10 @@ final class ProveItWorksUITests2: XCTestCase {
     // future pills are disabled.
     func test8DayPillSelectsPastDay() {
         launchDemo("-screen", "summary")
+        // The pills belong to the Daily view.
         let daily = app.buttons["Daily"].firstMatch
+        XCTAssertTrue(daily.waitForExistence(timeout: 5))
+        daily.tap()
         let pastIndex = (todayIndex + 6) % 7 // yesterday
         let pill = app.buttons["day-pill-\(pastIndex)"].firstMatch
         XCTAssertTrue(pill.waitForExistence(timeout: 5))
@@ -56,13 +59,21 @@ final class ProveItWorksUITests2: XCTestCase {
 
     // 10. Master Monitoring off → Home shows Paused; on → figures back.
     func test10MasterSwitchPausesHome() {
-        launchDemo()
+        // The switch lives on the Target tab; its knob sits at the
+        // row's trailing edge, so tap there rather than the centre.
+        launchDemo("-screen", "target")
         let sw = app.switches["Monitoring"].firstMatch
         XCTAssertTrue(sw.waitForExistence(timeout: 5))
-        sw.tap()
+        let knob = sw.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5))
+        if (sw.value as? String) == "0" { knob.tap() } // a clean start: on
+        knob.tap()
+        app.tabBars.buttons["Apps"].tap()
         XCTAssertTrue(app.staticTexts["Paused"].firstMatch.waitForExistence(timeout: 3))
-        sw.tap()
-        XCTAssertTrue(app.staticTexts["Today"].firstMatch.waitForExistence(timeout: 3))
+        app.tabBars.buttons["Target"].tap()
+        knob.tap()
+        app.tabBars.buttons["Apps"].tap()
+        XCTAssertTrue(app.staticTexts["hero-status"].firstMatch.waitForExistence(timeout: 3),
+                      "the figures return")
     }
 
     // 11. Settings: removing a per-app target removes its row.

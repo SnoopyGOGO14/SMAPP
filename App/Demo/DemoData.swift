@@ -26,11 +26,13 @@ enum DemoData {
 
     // MARK: - Home hero by state (Part 2)
 
-    static var homeTotal: HomeTotalConfiguration {
+    /// `allowance` is the stored overall target in the default state,
+    /// so a change on the Target tab shows on Home (UI test 9).
+    static func homeTotal(allowance: Int = 180) -> HomeTotalConfiguration {
         switch DemoMode.state {
         case .default:
             // W4: the same total the Summary's Daily view adds up.
-            return HomeTotalConfiguration(usedMinutes: Core.DemoSeries.dailyTotal, allowanceMinutes: 180)
+            return HomeTotalConfiguration(usedMinutes: Core.DemoSeries.dailyTotal, allowanceMinutes: allowance)
         case .over:
             // 3h 20m of 3h — red.
             return HomeTotalConfiguration(usedMinutes: 200, allowanceMinutes: 180)
@@ -75,7 +77,7 @@ enum DemoData {
     /// the design's week series with 40 s on today, the month series
     /// ending on the same today figure, and per-day titles for the
     /// focused line (W7).
-    static func appDetail(period: DemoMode.DemoPeriod = .week) -> AppDetailConfiguration {
+    static func appDetail(period: DemoMode.DemoPeriod = .week, targetMinutes: Int = 60) -> AppDetailConfiguration {
         let values: [Double]
         let labels: [String]
         let titles: [String]
@@ -113,7 +115,7 @@ enum DemoData {
         let totalSeconds = Int(values.reduce(0, +) * 60)
         let stats = Core.periodStats(
             dailyMinutes: values.map { Int($0) },
-            targetMinutes: 60
+            targetMinutes: targetMinutes
         )
 
         let days = values.enumerated().map { index, minutes in
@@ -129,11 +131,11 @@ enum DemoData {
         let isToday = period.dataSet == .today
         var config = AppDetailConfiguration(
             todayMinutes: todayMinutes,
-            todayTargetMinutes: 60,
+            todayTargetMinutes: targetMinutes,
             periodTotalSeconds: totalSeconds,
             periodDays: days,
             // Z3: no dashed target rule on the hourly chart.
-            periodTargetMinutes: isToday ? nil : 60,
+            periodTargetMinutes: isToday ? nil : targetMinutes,
             dailyAverageMinutes: stats.dailyAverageMinutes,
             daysWithinTarget: isToday ? 0 : stats.daysWithinTarget,
             daysCounted: isToday ? values.count : stats.daysCounted

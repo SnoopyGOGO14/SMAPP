@@ -129,6 +129,8 @@ struct PerAppTargetsCard: View {
             .buttonStyle(.borderless)
         }
         .padding(16)
+        // The row is a container: its buttons stay reachable inside it.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier(rowIdentifier(row))
     }
 

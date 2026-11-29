@@ -150,12 +150,12 @@ struct TargetScreen: View {
         return appState.targetMinutes.map { DurationFormat.short(minutes: $0) } ?? "No target"
     }
 
-    /// V7: which preset reads as selected — demo mode shows the demo
-    /// state (Daily, 3h) regardless of the stored target.
+    /// V7: which preset reads as selected — demo mode is always Daily
+    /// and follows the stored target (3h on a fresh install).
     private func isSelected(preset: Int) -> Bool {
         #if DEBUG
         if DemoMode.isEnabled {
-            return preset == 180
+            return preset == (appState.targetMinutes ?? 180)
         }
         #endif
         return appState.targetMinutes == presetValue(preset)

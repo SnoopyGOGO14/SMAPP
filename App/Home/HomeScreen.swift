@@ -11,6 +11,8 @@ struct HomeScreen: View {
 
     @Environment(AppState.self) private var appState
     @State private var showPicker = false
+    /// Demo rows open the demo detail screen (UI test 2).
+    @State var showDemoDetail = false
 
     var body: some View {
         @Bindable var state = appState
@@ -72,6 +74,9 @@ struct HomeScreen: View {
             showPicker = true
         }
         #if DEBUG
+        .navigationDestination(isPresented: $showDemoDetail) {
+            DemoDetailScreen()
+        }
         .onAppear { DemoMarker.mark("home") }
         #endif
     }
@@ -120,7 +125,7 @@ struct HomeScreen: View {
             if DemoMode.state == .paused {
                 pausedCard
             } else {
-                HeroCardView(configuration: DemoData.homeTotal)
+                HeroCardView(configuration: DemoData.homeTotal(allowance: appState.targetMinutes ?? 180))
                     .accessibilityLabel("Today's total")
             }
         } else {

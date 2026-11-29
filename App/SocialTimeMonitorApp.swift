@@ -43,8 +43,13 @@ struct SocialTimeMonitorApp: App {
     private var demoContent: some View {
         switch DemoMode.screen {
         case "onboarding":
-            OnboardingFlow(startingCard: (DemoMode.card ?? 1) - 1)
-                .environment(appState)
+            // Choosing a target completes onboarding onto Home.
+            if appState.showOnboarding {
+                OnboardingFlow(startingCard: (DemoMode.card ?? 1) - 1)
+                    .environment(appState)
+            } else {
+                demoRoot
+            }
         case "detail":
             NavigationStack {
                 DemoDetailScreen()
