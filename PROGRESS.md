@@ -5,6 +5,35 @@ GLM updates at the end of every session. Honesty levels (05-RUN-TO-REVIEW):
 succeeded), **screenshot** (rendered in the simulator), **unverified on
 device** (all Screen Time behaviour). Device gates A to D stay open.
 
+## Run of 29 November — 14-PROVE-IT-WORKS.md, Part 3 closed (Claude, while GLM is away)
+
+**behaves**: 13 of 13 UI tests pass on `543a3b8` (uitests run 4);
+build and device-compile (debug, release) green on the same commit.
+
+Fixes (3.4) — app unless the test was wrong:
+
+- Test 2: demo Home rows now open the demo detail screen; its back
+  chevron returns to Home (one chevron, the system one is hidden).
+- Test 5: the demo target sheet has Save; the hero caption and the
+  "Target … · Change" button follow the chosen figure.
+- Test 6: the demo detail monitor switch holds state (was a constant).
+- Test 9: the demo Home hero uses the stored overall target (3h on a
+  fresh install), so a change on Target shows on Home.
+- Test 11: per-app target rows are accessibility containers, so the
+  row and its Edit/Remove buttons are each reachable.
+- Test 12: choosing a target on the demo onboarding lands on Home.
+- Test 13: the Target presets show the stored target as selected.
+- Test 8 (test was wrong): the day pills belong to the Daily view, so
+  the test selects Daily first.
+- Test 10 (test was wrong): the Monitoring switch lives on the Target
+  tab; the test flips it there and checks Home.
+
+Demo-mode limits, stated plainly: the demo detail's target and switch
+are local to that screen (the sample TikTok has no token), so demo
+Home rows neither dim nor move their marker (tests 6 and 11 cover the
+control, not the knock-on). Live-mode knock-on stays **unverified on
+device**.
+
 ## Run of 27 November — Parts 1–6 of 12-NEXT-WITHOUT-CLOUD.md
 
 The cloud stayed silent all day (Part 0 checked at the start and the
