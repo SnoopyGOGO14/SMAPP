@@ -179,12 +179,12 @@ struct TargetScreen: View {
         // AppState default of 180 keeps it coherent on first launch).
         if DemoMode.isEnabled {
             let target = appState.targetMinutes ?? 180
-            let amberAt = Int((Double(target) * appState.settings.amberFraction).rounded())
+            let amberAt = Int((Double(target) * appState.amberFraction).rounded())
             return "Amber from \(DurationFormat.short(minutes: amberAt)) of \(DurationFormat.short(minutes: target)) a day"
         }
         #endif
         guard let target = appState.targetMinutes else { return "No target set" }
-        let amberAt = Int((Double(target) * appState.settings.amberFraction).rounded())
+        let amberAt = Int((Double(target) * appState.amberFraction).rounded())
         let unit = appState.targetMode == .weekly ? " a week" : " a day"
         return "Amber from \(DurationFormat.short(minutes: amberAt)) of \(DurationFormat.short(minutes: target))\(unit)"
     }

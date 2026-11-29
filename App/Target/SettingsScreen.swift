@@ -30,7 +30,7 @@ struct SettingsScreen: View {
                     )
                     .padding(16)
                     .onChange(of: amberPercent) { _, newValue in
-                        appState.settings.amberFraction = newValue / 100
+                        appState.setAmberFraction(newValue / 100)
                     }
 
                     Divider().overlay(Color("Divider"))
@@ -162,7 +162,7 @@ struct SettingsScreen: View {
             // capture read the previous screen's stale file.
             DemoMarker.mark("settings")
             #endif
-            amberPercent = appState.settings.amberFraction * 100
+            amberPercent = appState.amberFraction * 100
             weekStartIndex = appState.settings.weekStartsOn
         }
     }

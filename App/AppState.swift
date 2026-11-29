@@ -25,6 +25,9 @@ final class AppState {
     }
     var targetMode: Core.TargetMode = .daily
     var targetMinutes: Int? = 180
+    /// Observed, so the Target caption follows a change in Settings
+    /// (read straight from the store it went stale — UI test L8).
+    var amberFraction = 0.75
     var statsPeriod: Core.Period = .day
     var showOnboarding: Bool
 
@@ -60,6 +63,7 @@ final class AppState {
         monitoringEnabled = settings.monitoringEnabled
         targetMode = settings.targetMode
         targetMinutes = settings.targetMinutes
+        amberFraction = settings.amberFraction
         statsPeriod = settings.statsPeriod
         if let saved = settings.selection {
             selection = saved
@@ -157,6 +161,11 @@ final class AppState {
         targetMinutes = minutes
         settings.targetMinutes = minutes
         MonitoringScheduler.shared.restartDebounced()
+    }
+
+    func setAmberFraction(_ fraction: Double) {
+        amberFraction = fraction
+        settings.amberFraction = fraction
     }
 
     // MARK: - Period
