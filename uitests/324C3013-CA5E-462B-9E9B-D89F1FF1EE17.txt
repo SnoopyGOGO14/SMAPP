@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.YOURORG.socialtimemonitor'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"day-pill-5" IN identifiers'
+      ↪︎Find: First Match

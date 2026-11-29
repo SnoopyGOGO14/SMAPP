@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.YOURORG.socialtimemonitor'
+  ↪︎Find: Descendants matching type Switch
+    ↪︎Find: Elements matching predicate '"Monitoring" IN identifiers'
+      ↪︎Find: First Match

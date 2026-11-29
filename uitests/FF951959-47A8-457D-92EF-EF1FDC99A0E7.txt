@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.YOURORG.socialtimemonitor'
+  ↪︎Find: Descendants matching type StaticText
+    ↪︎Find: Elements matching predicate '"Today" IN identifiers'
+      ↪︎Find: First Match

@@ -1,0 +1,33 @@
+Application, 0x10596bd00, pid: 14321, label: 'Social Time Monitor' <App element pid: 14321>
+  Window (Main), 0x105967080, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14321, elementOrHash.elementID: 4324551072.4>
+    Other, 0x10596a7d0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14321, elementOrHash.elementID: 4325468624.5>
+      Other, 0x10596c3b0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14321, elementOrHash.elementID: 4325455984.6>
+        Other, 0x10596b980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14321, elementOrHash.elementID: 4324365728.7>
+          Other, 0x10596b630, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 14321, elementOrHash.elementID: 4324862896.8>
+            CollectionView, 0x10596c730, {{0.0, 62.0}, {402.0, 778.0}} <AX element pid: 14321, elementOrHash.elementID: 4353842688.9>
+              Cell, 0x10596ca90, {{0.0, 62.0}, {402.0, 778.0}} <AX element pid: 14321, elementOrHash.elementID: 4325505056.11>
+                Other, 0x10596cde0, {{0.0, 62.0}, {402.0, 778.0}} <AX element pid: 14321, elementOrHash.elementID: 4325511376.13>
+                  Other, 0x10596d140, {{0.0, 62.0}, {402.0, 778.0}} <AX element pid: 14321, elementOrHash.elementID: 4325506672.15>
+                    Other, 0x10596d4b0, {{0.0, 62.0}, {402.0, 778.0}} <AX element pid: 14321, elementOrHash.elementID: 4325679008.16>
+                      Other, 0x10596d830, {{24.0, 207.7}, {354.0, 572.3}} <AX element pid: 14321, elementOrHash.elementID: 4325670304.17>
+                        Other, 0x10596db90, {{145.3, 207.7}, {111.4, 111.4}} <AX element pid: 14321, elementOrHash.elementID: 4324869872.18>
+                        StaticText, 0x10596df00, {{125.3, 339.2}, {151.3, 33.7}}, label: 'Set a target' <AX element pid: 14321, elementOrHash.elementID: 4324870304.19>
+                        Other, 0x10596e250, {{24.0, 397.0}, {354.0, 180.0}} <AX element pid: 14321, elementOrHash.elementID: 4325678176.20>
+                          Button, 0x10596e5c0, {{24.0, 397.0}, {171.0, 84.0}}, identifier: 'onboarding-preset-60', label: '1h, a day' <AX element pid: 14321, elementOrHash.elementID: 4325665120.22>
+                            StaticText, 0x10596e920, {{97.5, 417.5}, {24.0, 26.3}}, label: '1h' <AX element pid: 14321, elementOrHash.elementID: 4325421632.26>
+                            StaticText, 0x10596ec90, {{94.3, 445.8}, {30.3, 14.3}}, label: 'a day' <AX element pid: 14321, elementOrHash.elementID: 4325663632.27>
+                          Button, 0x10596eff0, {{207.0, 397.0}, {171.0, 84.0}}, identifier: 'onboarding-preset-120', label: '2h, a day' <AX element pid: 14321, elementOrHash.elementID: 4325669408.23>
+                            StaticText, 0x10596f390, {{279.2, 417.5}, {26.7, 26.3}}, label: '2h' <AX element pid: 14321, elementOrHash.elementID: 4325666848.28>
+                            StaticText, 0x10596f700, {{277.3, 445.8}, {30.3, 14.3}}, label: 'a day' <AX element pid: 14321, elementOrHash.elementID: 4325667280.29>
+                          Button, 0x10596fa80, {{24.0, 493.0}, {171.0, 84.0}}, identifier: 'onboarding-preset-180', label: '3h, a day', Selected <AX element pid: 14321, elementOrHash.elementID: 4325673344.24>
+                            StaticText, 0x10596fdf0, {{95.8, 513.5}, {27.3, 26.3}}, label: '3h' <AX element pid: 14321, elementOrHash.elementID: 4325671136.30>
+                            StaticText, 0x105970160, {{94.3, 541.8}, {30.3, 14.3}}, label: 'a day' <AX element pid: 14321, elementOrHash.elementID: 4325671568.31>
+                          Button, 0x1059704e0, {{207.0, 493.0}, {171.0, 84.0}}, identifier: 'onboarding-preset-240', label: '4h, a day' <AX element pid: 14321, elementOrHash.elementID: 4325677280.25>
+                            StaticText, 0x105970850, {{278.7, 513.5}, {27.7, 26.3}}, label: '4h' <AX element pid: 14321, elementOrHash.elementID: 4325675072.32>
+                            StaticText, 0x105970bc0, {{277.3, 541.8}, {30.3, 14.3}}, label: 'a day' <AX element pid: 14321, elementOrHash.elementID: 4325675504.33>
+                        Button, 0x105970f20, {{24.0, 730.0}, {354.0, 50.0}}, label: 'Choose my own' <AX element pid: 14321, elementOrHash.elementID: 4325674240.21>
+              Other, 0x105971290, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 14321, elementOrHash.elementID: 4333836992.12>
+                Other, 0x105971600, {{396.0, 65.0}, {3.0, 744.0}} <AX element pid: 14321, elementOrHash.elementID: 4333854720.14>
+              Other, 0x105a40260, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 4 pages', value: 0% <AX element pid: 14321, elementOrHash.elementID: 4333836992.12>
+                Other, 0x105a367c0, {{396.0, 65.0}, {3.0, 744.0}} <AX element pid: 14321, elementOrHash.elementID: 4333854720.14>
+            PageIndicator, 0x105a3f970, {{0.0, 802.3}, {402.0, 30.7}}, value: page 4 of 4 <AX element pid: 14321, elementOrHash.elementID: 4334192208.10>

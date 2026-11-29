@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.YOURORG.socialtimemonitor'
+  ↪︎Find: Descendants matching type Other
+    ↪︎Find: Elements matching predicate '"target-row-TikTok" IN identifiers'
+      ↪︎Find: First Match

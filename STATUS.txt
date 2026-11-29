@@ -1,2 +1,3 @@
 build: ce8e2d87f11b415af9d1af65556c298533191d64 success 1m run:49
 device-compile: ce8e2d87f11b415af9d1af65556c298533191d64 debug=success release=success run:49
+uitests: ce8e2d87f11b415af9d1af65556c298533191d64 success run:3
