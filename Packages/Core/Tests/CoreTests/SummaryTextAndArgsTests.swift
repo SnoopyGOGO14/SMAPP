@@ -118,6 +118,17 @@ final class DemoArgumentsTests: XCTestCase {
         XCTAssertTrue(parsed.invalid.isEmpty)
     }
 
+    func testLiveFlagsParseWithoutDemo() {
+        // The live-path flags stand alone: no -demo, nothing invalid.
+        let parsed = Core.DemoArguments.parse(["app", "-resetState", "-skipOnboarding", "-screen", "target"])
+        XCTAssertFalse(parsed.isEnabled)
+        XCTAssertTrue(parsed.resetState)
+        XCTAssertTrue(parsed.skipOnboarding)
+        XCTAssertEqual(parsed.screen, "target")
+        XCTAssertTrue(parsed.invalid.isEmpty)
+        XCTAssertFalse(Core.DemoArguments.parse(["app", "-demo"]).resetState)
+    }
+
     func testScrollValuesBeyondEndAreInvalid() {
         let parsed = Core.DemoArguments.parse(["-demo", "-scroll", "top"])
         XCTAssertNil(parsed.scroll)

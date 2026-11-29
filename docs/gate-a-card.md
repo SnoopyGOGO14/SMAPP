@@ -5,6 +5,21 @@ Run the app on the iPhone (after `tools/first-run.sh`), open
 The screen shows most answers itself; the sealed report at its centre
 answers the rest. Copy the report at the end and paste it to GLM.
 
+## Already seen without a phone (29 November)
+
+Proven in the simulator, so the card below is only what needs the
+iPhone: the app compiles for the device architecture (debug and
+release); a first launch opens onboarding; with onboarding done and no
+access it shows the banner and its empty states, never a blank page;
+this Diagnostics screen opens and its host rows read honestly (access
+Not Determined, counts 0, App Group wrote + read back = match); the
+target, daily/weekly conversion, amber point and master switch store
+and survive a relaunch (UI tests L1–L8).
+
+What a simulator cannot show, and this card does: real access, real
+usage figures inside the sealed report, the report reading the App
+Group, monitoring thresholds and alerts.
+
 ## Set up (5 min)
 
 1. Allow Screen Time access; tick the **Social** category + **YouTube**.

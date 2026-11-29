@@ -4,7 +4,29 @@ Written for the product owner. First written 18 November 2026; audited
 and re-levelled 25 November (see below). One page of truth about what
 the repository contains and how sure we are about each part.
 
-## Audit of 25 November (read this first)
+## State at 29 November (read this first)
+
+The app has now been **driven, not just photographed**. Three new
+kinds of evidence, all from GitHub's Mac (Xcode 26.6):
+
+1. **It compiles for a real iPhone** — the device architecture, in
+   both debug and release (`device-compile` on `ci-logs/STATUS.txt`).
+2. **The real app runs** (no sample data) in the simulator: first
+   launch, onboarding, the empty states and the access banner — six
+   live captures, the process alive after each.
+3. **21 automated UI tests pass** — 13 tap through the demo screens
+   (tabs, rows, period tabs, day focus, target sheet, switches,
+   onboarding, persistence) and 8 drive the real app (L1–L8: first
+   launch, empty states, target, daily/weekly conversion, master
+   switch, Settings, Diagnostics, amber point, relaunch).
+
+Running the real app found five faults that screenshots of the demo
+could never show; all five are fixed (`docs/first-run-trace.md` §5.6).
+
+What is still unproven is unchanged and needs the iPhone: real Screen
+Time access, real usage figures, alerts (Gates A–D).
+
+## Audit of 25 November
 
 **The last successful cloud build was 18 November at 11:13 (`337203d`,
 run 19). Since then 50 Swift files changed — the ten visual fixes, the
@@ -62,37 +84,42 @@ settles these rows.
 
 ## What works, and how sure we are
 
-Levels: **tested** (unit tests pass), **compiles** (built successfully on
-GitHub's Mac with Xcode 26.6), **screenshot** (rendered in a simulator),
-**unverified on device** (needs an iPhone — everything Screen Time).
-"uncompiled" = code changed since the last green build; not yet rebuilt.
+Levels, lowest to highest: **compiles** (built on GitHub's Mac with
+Xcode 26.6, simulator and device architecture), **tested** (unit tests
+pass), **screenshot** (rendered in a simulator), **behaves** (a UI
+test taps it and checks the result — demo screens, or the real app
+where marked *live*), **unverified on device** marks what only an
+iPhone can settle (everything Screen Time).
 
-| # | Feature | Level (25 Nov, after run 28) |
+| # | Feature | Level (29 Nov) |
 | --- | --- | --- |
-| R1 | Choose apps via Apple's picker | compiles (run 28); unverified on device |
-| R2 | Per-app on/off switch (App detail) | compiles (run 28); unverified on device |
-| R3 | Master switch (Target tab) | compiles (run 28); unverified on device |
-| R4 | Usage statistics per app and combined | screenshot (demo figures, all periods incl. the hourly Daily chart — run 40); live data unverified on device |
+| R1 | Choose apps via Apple's picker | compiles; the empty state and its "Choose apps" button behave (*live*, L2); the picker itself unverified on device |
+| R2 | Per-app on/off switch (App detail) | behaves (demo: the switch flips, test 6); its effect on real rows unverified on device |
+| R3 | Master switch (Target tab) | behaves (*live*: off → Home "Paused", on → back, L5; demo test 10); stopping real monitoring unverified on device |
+| R4 | Usage statistics per app and combined | behaves (demo: period tabs and day focus change the figures, tests 3, 4, 8); live data unverified on device |
 | R5 | Charts: ranked donut, daily bars, hero bars | screenshot — captured in both appearances, verified by the round 3–6 reviews |
-| R6 | Overall target, daily or weekly | tested (conversion logic) + compiles (run 28) |
-| R7 | Colour zones green/amber/orange-red | tested (boundaries at 75%/100%) + compiles (run 28) |
+| R6 | Overall target, daily or weekly | behaves (*live*: stores, converts 2h a day ↔ 14h a week, survives relaunch — L3, L4; demo tests 9, 13) + tested |
+| R7 | Colour zones green/amber/orange-red | behaves (demo: a 2h target turns Home to "Over target", test 9; *live*: the amber point moves the caption and persists, L8) + tested |
 | R8 | Weekly average logic | tested |
-| R9 | Zone alerts at 75%/100% | compiles (run 28); unverified on device |
+| R9 | Zone alerts at 75%/100% | compiles (device architecture too); unverified on device |
 | R10 | Privacy: everything on the phone | compiles; privacy manifest + documents written |
-| R11 | One-minute setup with presets | screenshot — onboarding cards 1–4, both appearances (run 40) |
-| R12 | Access health check + banner | captured (the noaccess state, run 40); the live health check unverified on device |
+| R11 | One-minute setup with presets | behaves (*live*: first launch opens card 1, the last card stores the target and lands on Home — L1, L7; demo test 12); the permission prompt unverified on device |
+| R12 | Access health check + banner | behaves (*live*: the banner shows above the title without covering it, Settings reads "Off" / "Needs access" — L2, L6); granting access unverified on device |
 | R13 | Evening and Sunday recaps | compiles; unverified on device |
-| R14 | Optional per-app targets | tested (cleanup logic) + compiles (run 28) |
-| R15 | App detail screen | screenshot — week/month/hourly-Daily, focus, sheet (run 40) |
-| R16 | **Summary page** (ranked donut, share cards, period tabs, day pills, focus) | screenshot — all periods, day selection, end-scroll (run 40) |
-| R18 | Gate A diagnostics (debug) + fallbacks | **locally verified** (parse, preflight, Core logic tested 143) — unbuilt since 26 Nov; excluded from release |
-| R17 | Focus effect (donut segment ↔ card, centre cross-fade) | screenshot — focus1/focus4 markers, both appearances (run 40); Core logic tested |
+| R14 | Optional per-app targets | behaves (demo: the sheet saves and the hero follows, a row removes — tests 5, 11) + tested; with real apps unverified on device |
+| R15 | App detail screen | behaves (demo: a Home row opens it, back returns, tabs, day bars, sheet, switch — tests 2–6) |
+| R16 | **Summary page** (ranked donut, share cards, period tabs, day pills, focus) | behaves (demo: card focus and day pills, tests 7, 8; *live*: the empty page explains itself, L2) |
+| R18 | Gate A diagnostics (debug) | behaves (*live*: opens from Settings, host rows honest in the simulator — L6, `live-diagnostics-dark.png`); excluded from release (release device build green); fallbacks parked |
+| R17 | Focus effect (donut segment ↔ card, centre cross-fade) | behaves (demo: tap focuses, tap again clears — tests 4, 7); Core logic tested |
 
-Plus: **124 unit tests** pass (locally and in the cloud).
-(25 November) rebuilt everything the outage had left uncompiled; screens
-run 26 captured the 15 core screens — `NOTE.txt` on `ci-logs` is the
-evidence (markers, checksums, no crashes). Full "screenshot" credit
-waits for your visual review of those PNGs.
+Plus the Core unit tests (cloud build) and the full capture manifest
+with the live set — `NOTE.txt` on `ci-logs` is the evidence (markers,
+checksums, no crashes).
+
+Honest limits of "behaves": the demo detail's target and switch are
+local to that screen (the sample app has no real token), so the demo
+tests prove the controls, not their knock-on to Home rows; and nothing
+here touches real usage data.
 
 ## Summary-page decisions GLM took as defaults (08 plan §11)
 
@@ -129,20 +156,24 @@ One line each; change any answer and the change is small:
 
 ## Where to look
 
-- **Screenshots**: the repo's `ci-logs` branch → `screenshots/` (empty
-  at the audit; the 25 November `[screens]` run refills it).
+- **Screenshots**: the repo's `ci-logs` branch → `screenshots/`
+  (the full manifest plus the six `live-*` captures, 29 November).
+- **Test results**: `ci-logs` → `uitests/SUMMARY.txt` (one line per
+  test) and `STATUS.txt` (one line per workflow run).
 - **The design canvas**: `design/reference/` and `SKINS/*/screen.png`.
 - **Build history**: the repo's Actions tab; last green run 19
   (`337203d`, 18 Nov); run 24 (25 Nov) restarted the series.
-- **Everything else**: `PROGRESS.md` (top section = 25 November run),
+- **Everything else**: `PROGRESS.md` (top section = 29 November run),
   `docs/unbuilt-review.md` (all 50 files), `09-AUDIT-AND-NEXT.md`.
 
 ## What could not be done, and why
 
 1. **Nothing is proven on an iPhone.** The 2016 build Mac tops out at
-   macOS 12; every device gate stays open. A newer Mac unblocks
-   everything (`docs/build-mac-setup.md`, then `docs/device-checks.md`
-   for Gate A).
+   macOS 12; every device gate stays open. The no-new-Mac route is
+   ready and waits on Developer Program membership
+   (`docs/owner-steps.md`: cloud-signed build, install, Diagnostics
+   report). The device workflow was run without secrets on 29 November
+   and stops cleanly saying so.
 2. **Visual comparison of screenshots** — GLM has no image input (also
    why the PDF and jpg renders went unread).
 3. **VoiceOver and largest-text walkthroughs** — labels are in place;

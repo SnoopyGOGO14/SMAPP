@@ -80,3 +80,36 @@ the Apps tab.
    harmless by reading `restart()`'s guards.
 2. `syncFromSelection` fires from both OnboardingFlow and HomeScreen
    on the same selection change — idempotent (the same cleanup twice).
+
+## 5.6 Seen running (29 November) — no longer by reading alone
+
+The live app (no `-demo`) now runs in the cloud simulator, where
+Screen Time access cannot be granted. Seen in captures
+(`ci-logs/screenshots/live-*.png`) and driven by `LiveAppUITests`:
+
+| Hop | Seen | How |
+| --- | --- | --- |
+| 5.1 step 1: first launch → onboarding card 1 | yes | `live-launch.png`; test L1 |
+| Card 1 → card 2 ("Allow Screen Time access" offered) | yes | L1 |
+| Card 4 preset → target stored → Home | yes | L7 |
+| Home with no apps: title, "Set a target", empty card, banner | yes | `live-home-dark.png`; L2 |
+| Summary with no apps: a note, not a blank page | yes | `live-summary-dark.png`; L2 |
+| Target: preset stores, caption follows, survives relaunch | yes | L3 |
+| Daily ↔ weekly converts the target and the stepper follows | yes | L4 |
+| Master switch → Home "Paused" and back | yes | L5 |
+| Target → Settings → Diagnostics; honest status rows | yes | `live-settings-dark.png`, `live-diagnostics-dark.png`; L6 |
+| Amber point applies on Target and persists | yes | L8 |
+| The permission prompt, the app picker, any usage figure, alerts | **no** | needs the iPhone (Gate A) |
+
+Found by running it and fixed the same day:
+
+1. The access banner was overlaid on the tabs and covered every page
+   title — it now sits above them in its own space, with a compact
+   button.
+2. Summary with no apps was a blank page — it now says so.
+3. Settings said "Monitoring: Running" with access off and nothing
+   chosen — the row now gives the reason it is idle (Paused, Needs
+   access, No apps chosen, No target set).
+4. After a daily/weekly switch the target stepper kept the old
+   figure — it now follows the converted one.
+5. The empty per-app targets card was narrower than its neighbours.

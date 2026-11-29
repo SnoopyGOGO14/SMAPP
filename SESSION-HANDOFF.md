@@ -2,7 +2,36 @@
 
 Written 17 November 2026, 23:20 UK time; updated after each run. Read this first when picking the project up, then `PROGRESS.md`.
 
-## Todos — state at this handoff (25 November, after round-3 fixes)
+## State at 29 November — read this first
+
+`14-PROVE-IT-WORKS.md` is **closed**. Claude carried it from Part 3
+while GLM was unavailable (GLM had done Part 1 and written the tests).
+
+- **Proven in the cloud:** simulator build + Core unit tests; device
+  architecture compile, debug and release; 21 of 21 UI tests (13 demo,
+  8 on the real app, `UITests/`); the full capture manifest plus six
+  live captures. All on `ci-logs` (`STATUS.txt`,
+  `uitests/SUMMARY.txt`, `screenshots/NOTE.txt`).
+- **Five live-path faults found by running the real app, all fixed:**
+  `docs/first-run-trace.md` §5.6.
+- **Working rules learnt this run:** a push while a tagged run is in
+  flight cancels it (concurrency groups) — wait for `ci-logs` first;
+  the live captures run in both screenshot tiers; every UI test
+  launches with `-resetState` (a fresh install's settings), so tests
+  do not leak state into each other; `build.yml` and `device.yml` now
+  append to `STATUS.txt` instead of replacing it; `gh run list -R
+  SnoopyGOGO14/SMAPP` shows runs directly (the repo is public).
+- **Nothing left that the cloud can prove.** The next step is the
+  owner's: Developer Program membership, then `docs/owner-steps.md`
+  (four secrets → `[device]` run → install → Diagnostics report →
+  `docs/gate-a-card.md`). Without the secrets the device workflow
+  stops cleanly with `secrets-not-set`.
+- **Small debts, none blocking:** the demo detail's target and switch
+  are local to that screen; "Set a target" shows on Home before any
+  app is chosen; two compiler warnings (`HomeScreen.swift:105`,
+  `SettingsScreen.swift:77`); `DECISIONS.md` awaits the owner.
+
+## Todos — state at the previous handoff (25–28 November)
 
 1. **PART 3 CLOSED — GREEN AND CAPTURED (28 November).** The repo
    went public; the minutes limit is gone. Build run 45 is **GREEN**

@@ -91,7 +91,11 @@ jobs:
             git clone -q --branch ci-logs --single-branch "$REPO" out_repo 2>/dev/null || { mkdir out_repo; cd out_repo; git init -q -b ci-logs; git remote add origin "$REPO"; cd ..; }
             mkdir -p out_repo
             cp out/ci-*.log out_repo/ 2>/dev/null || true
-            cp out/SUMMARY.txt out/STATUS.txt out_repo/
+            cp out/SUMMARY.txt out_repo/
+            # Append, never replace (a fast device run's line was lost
+            # under the old copy); keep the last 40 lines.
+            cat out/STATUS.txt >> out_repo/STATUS.txt
+            tail -40 out_repo/STATUS.txt > out_repo/STATUS.tmp && mv out_repo/STATUS.tmp out_repo/STATUS.txt
             cd out_repo
             git config user.name ci
             git config user.email ci@users.noreply.github.com

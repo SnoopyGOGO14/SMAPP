@@ -5,34 +5,76 @@ GLM updates at the end of every session. Honesty levels (05-RUN-TO-REVIEW):
 succeeded), **screenshot** (rendered in the simulator), **unverified on
 device** (all Screen Time behaviour). Device gates A to D stay open.
 
-## Run of 29 November — 14-PROVE-IT-WORKS.md, Part 3 closed (Claude, while GLM is away)
+**READY FOR REVIEW: device compile, live launch, UI tests** — 29
+November, commit named in `ci-logs/STATUS.txt` (last four lines:
+build, device-compile, uitests, screens).
 
-**behaves**: 13 of 13 UI tests pass on `543a3b8` (uitests run 4);
-build and device-compile (debug, release) green on the same commit.
+## Run of 29 November — 14-PROVE-IT-WORKS.md closed (Claude, while GLM was away)
 
-Fixes (3.4) — app unless the test was wrong:
+GLM had finished Part 1 and written the 13 tests (4 passing). The rest:
 
-- Test 2: demo Home rows now open the demo detail screen; its back
-  chevron returns to Home (one chevron, the system one is hidden).
+**Part 1 — device architecture.** `device-compile` green, debug and
+release, on every build of the day. 1.3: `device.yml` run with no
+secrets — it now stops cleanly (later steps skipped, `STATUS.txt` line
+`secrets-not-set`) instead of failing, and appends its line rather
+than replacing the file.
+
+**Part 2 — the real app starts.** Six live captures (no `-demo`), the
+process alive after each, viewed one by one. Running it found five
+faults the demo could not show — all fixed and re-captured:
+
+1. The access banner covered every page title → it sits above the
+   tabs in its own space, with a compact button.
+2. Summary with no apps was blank → a one-line note.
+3. Settings said "Monitoring: Running" with access off → the row
+   gives the reason it is idle.
+4. The target stepper kept the daily figure after a switch to weekly
+   → it follows the converted figure.
+5. The empty per-app targets card was narrow → full width.
+
+**Part 3 — UI tests: 21 of 21 (behaves).** The 13 demo tests, fixes
+(3.4) — app unless the test was wrong:
+
+- Test 2: demo Home rows open the demo detail; its back chevron
+  returns to Home (one chevron; the system one is hidden).
 - Test 5: the demo target sheet has Save; the hero caption and the
   "Target … · Change" button follow the chosen figure.
 - Test 6: the demo detail monitor switch holds state (was a constant).
 - Test 9: the demo Home hero uses the stored overall target (3h on a
   fresh install), so a change on Target shows on Home.
-- Test 11: per-app target rows are accessibility containers, so the
-  row and its Edit/Remove buttons are each reachable.
+- Test 11: per-app target rows are accessibility containers — the row
+  and its Edit/Remove buttons are each reachable.
 - Test 12: choosing a target on the demo onboarding lands on Home.
 - Test 13: the Target presets show the stored target as selected.
-- Test 8 (test was wrong): the day pills belong to the Daily view, so
-  the test selects Daily first.
+- Test 8 (test was wrong): day pills belong to the Daily view — the
+  test selects Daily first.
 - Test 10 (test was wrong): the Monitoring switch lives on the Target
-  tab; the test flips it there and checks Home.
+  tab — the test flips it there and checks Home.
 
-Demo-mode limits, stated plainly: the demo detail's target and switch
-are local to that screen (the sample TikTok has no token), so demo
-Home rows neither dim nor move their marker (tests 6 and 11 cover the
-control, not the knock-on). Live-mode knock-on stays **unverified on
-device**.
+Added: `-resetState` (debug) so each test starts from a fresh
+install's settings, and `UITests/LiveAppUITests.swift` — eight tests
+on the real app: L1 first launch → onboarding; L2 empty Home, banner
+above the title, Summary note, tabs; L3 target stores and survives a
+relaunch; L4 daily ↔ weekly conversion and the stepper; L5 master
+switch pauses Home; L6 Settings and Diagnostics, honest status; L7
+onboarding stores the target; L8 the amber point applies and persists.
+
+**Part 4 — full manifest.** `[screens-all]`: every marker matched, no
+duplicates; the manifest now also carries diagnostics ×2, day0 and
+end-scroll, and the live set runs in both tiers.
+
+Core unit tests: 139 pass in the cloud build (one added for the
+live-path launch flags).
+
+**Part 5 — records.** REVIEW.md (level **behaves**, every row
+re-levelled), `docs/gate-a-card.md`, `docs/screens.md`,
+`docs/first-run-trace.md` §5.6, TASKS-INDEX, SESSION-HANDOFF.
+
+Limits, stated plainly: the demo detail's target and switch are local
+to that screen (the sample TikTok has no token), so demo Home rows
+neither dim nor move their marker — tests 6 and 11 cover the control,
+not the knock-on. Everything Screen Time (access, figures, alerts)
+stays **unverified on device**; Gates A–D open.
 
 ## Run of 27 November — Parts 1–6 of 12-NEXT-WITHOUT-CLOUD.md
 

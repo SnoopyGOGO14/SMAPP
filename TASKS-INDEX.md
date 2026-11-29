@@ -1,10 +1,11 @@
 # Task lists — index
 
-One line per run list, newest first. Status at 25 November 2026.
+One line per run list, newest first. Status at 29 November 2026.
 
 | List | What it covered | Status |
 | --- | --- | --- |
-| `13-WORKING-APP-PUSH.md` | Cut to the minimum, clear the repo for public, the no-new-Mac device route, the first-run trace | **closed** (27–28 Nov) — Part 3 (green build) blocked by the silent cloud; everything else done and pushed |
+| `14-PROVE-IT-WORKS.md` | Device-architecture compile, the live (non-demo) app in the simulator, UI tests that tap through the app, the full manifest | **closed** (29 Nov) — device compile green (debug + release), six live captures, 21 of 21 UI tests, full manifest clean |
+| `13-WORKING-APP-PUSH.md` | Cut to the minimum, clear the repo for public, the no-new-Mac device route, the first-run trace | **closed** (27–28 Nov) — Part 3 closed once the repo went public (build run 45, screens run 47) |
 | `12-NEXT-WITHOUT-CLOUD.md` | Work without the cloud, prepare Gate A (diagnostics, fallbacks, decisions, release materials, quality) | **closed** (27 Nov) — all locally verified; Part 0 waits for the cloud |
 | `11-VISUAL-REVIEW-ROUND4.md` | X1–X9 fixes | **closed** (26 Nov; the settings marker bug found and fixed in the Z round) |
 | `10-VISUAL-REVIEW-ROUND3.md` | W1–W14 fixes | **closed** (25–26 Nov) |

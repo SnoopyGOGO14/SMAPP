@@ -22,29 +22,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Without the owner's four secrets the job stops here, cleanly:
+      # every later build step is skipped and STATUS.txt says why.
       - name: Secrets present?
+        id: secrets
         run: |
           if [ -z "${{ secrets.ASC_KEY_ID }}" ] || [ -z "${{ secrets.ASC_ISSUER_ID }}" ] || [ -z "${{ secrets.ASC_KEY_P8 }}" ] || [ -z "${{ secrets.TEAM_ID }}" ]; then
             echo "secrets not set: add ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, TEAM_ID (docs/owner-steps.md)"
-            exit 1
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Toolchain
+        if: steps.secrets.outputs.ready == 'true'
         run: |
           xcodebuild -version | tee ci-device-toolchain.log
           brew install xcodegen
 
       - name: Apply organisation id and generate project
+        if: steps.secrets.outputs.ready == 'true'
         run: |
           bash tools/apply-org.sh
           xcodegen generate
 
       - name: Write the API key (never printed)
+        if: steps.secrets.outputs.ready == 'true'
         run: |
           mkdir -p build/key
           printf '%s' "${{ secrets.ASC_KEY_P8 }}" > build/key/AuthKey.p8
 
       - name: Archive (automatic signing with the API key)
+        if: steps.secrets.outputs.ready == 'true'
         run: |
           set -o pipefail
           xcodebuild archive -project SocialTimeMonitor.xcodeproj -scheme SocialTimeMonitor \
@@ -59,6 +68,7 @@ jobs:
             2>&1 | tee ci-device-archive.log
 
       - name: Export development ipa
+        if: steps.secrets.outputs.ready == 'true'
         run: |
           set -o pipefail
           cat > build/exportOptions.plist <<PLIST
@@ -95,11 +105,16 @@ jobs:
           REPO="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           mkdir out
           cp ci-device-*.log out/ 2>/dev/null || true
-          echo "device: $GITHUB_SHA ${{ job.status }} run:$GITHUB_RUN_NUMBER" >> out/STATUS.txt
+          if [ "${{ steps.secrets.outputs.ready }}" = "true" ]; then
+            echo "device: $GITHUB_SHA ${{ job.status }} run:$GITHUB_RUN_NUMBER" >> out/STATUS.txt
+          else
+            echo "device: $GITHUB_SHA secrets-not-set run:$GITHUB_RUN_NUMBER" >> out/STATUS.txt
+          fi
           publish() {
             git clone -q --branch ci-logs --single-branch "$REPO" out_repo 2>/dev/null || { mkdir out_repo; cd out_repo; git init -q -b ci-logs; git remote add origin "$REPO"; cd ..; }
             cp out/ci-device-*.log out_repo/ 2>/dev/null || true
-            cp out/STATUS.txt out_repo/
+            # Append, never replace: the other workflows' lines must survive.
+            cat out/STATUS.txt >> out_repo/STATUS.txt
             cd out_repo
             git config user.name ci
             git config user.email ci@users.noreply.github.com

@@ -35,6 +35,21 @@ sample figures from `design/reference/`.
 | `detail-a11y-dark.png` | Detail at accessibility-extra-large: one-line tabs with the 12 pt gutter, wrapping stat labels (S5/Z2) | J1 |
 | `onboarding-card{1,4}-dark.png` | First and last onboarding cards | R1, R11, V8 |
 
+## Live set (both tiers, after the demo captures)
+
+The real app, launched with **no** `-demo`: no sample data, no marker
+file — the workflow checks the process is still alive after 5 s
+(`<name> live ok` in `NOTE.txt`) and the picture is reviewed by eye.
+
+| File | Shows |
+| --- | --- |
+| `live-launch.png` | A true first launch: onboarding card 1 |
+| `live-home-dark.png` | Banner above the "Today" title, "Set a target", the empty apps card |
+| `live-summary-dark.png` | Banner, title, period tabs, the "No apps chosen yet" note |
+| `live-target-dark.png` | Banner, "Target" title, no preset selected, "No target set" |
+| `live-settings-dark.png` | Access "Off", Monitoring "Needs access", "No per-app targets" |
+| `live-diagnostics-dark.png` | Access Not Determined, counts 0, App Group round trip "match" |
+
 ## Full manifest extras (`[screens-all]` only)
 
 | File | Shows | Evidences |
@@ -52,12 +67,17 @@ sample figures from `design/reference/`.
 | `detail-sheet-dark.png` | Per-app target sheet | R14 |
 | `settings-{light,dark}.png` | Settings: amber slider, week start, access + monitoring rows | F6, H3 |
 | `home-a11y-dark.png`, `detail-a11y-dark.png` | Home/detail at accessibility-extra-large text | J1 |
+| `diagnostics-{light,dark}.png` | The Gate A checklist screen with demo values | R18 |
+
+The full manifest also carries the core set's `summary-day0-dark` and
+`summary-weekly-bottom-dark` (added 29 November, with the diagnostics
+pair). No capture was lost to the parked features: the 29 November
+full run matched every marker with no duplicates.
 
 If the large-text files are absent, `NOTE.txt` records that the
 simulator's `content_size` option was unavailable (skipped, not failed).
 
 ## Status
 
-No captures of the current code existed at the 25 November audit; the
-`[screens]` run of that day (if it completed) is the evidence holder.
-`allapps-*` files from older runs described removed code and are gone.
+29 November: full manifest and live set captured on the current code
+(see `NOTE.txt` on `ci-logs` for the run's markers and checksums).
