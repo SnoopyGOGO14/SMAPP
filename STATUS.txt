@@ -7,3 +7,4 @@ uitests: 3dac80dd2a74be89c36db138b397653f3a383281 success run:10
 screens: 3dac80dd2a74be89c36db138b397653f3a383281 success 13m run:58
 build: 14d63d04a000d51d76c4bf92af64e6fdbec209f8 success 2m run:56
 device-compile: 14d63d04a000d51d76c4bf92af64e6fdbec209f8 debug=success release=success run:56
+uitests: 14d63d04a000d51d76c4bf92af64e6fdbec209f8 success run:11
