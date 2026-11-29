@@ -46,4 +46,24 @@ public enum SettingsKeys {
     public static let summaryPeriod = "summaryPeriod"
     /// Double — days since epoch at midnight; the chosen day pill.
     public static let summaryDay = "summaryDay"
+
+    // Alert switches (Settings → Alerts). All Bool, all default off.
+    /// Banners at 50% and 90%.
+    public static let alertExtraSteps = "alertExtraSteps"
+    /// Banners at 125% and 150%.
+    public static let alertOverTarget = "alertOverTarget"
+    /// A banner when one app passes its own target.
+    public static let alertPerApp = "alertPerApp"
+    /// Banners play the alert sound. Default on.
+    public static let alertSound = "alertSound"
+    /// Banners break through Focus (time-sensitive).
+    public static let alertTimeSensitive = "alertTimeSensitive"
+    /// Shield the monitored apps once the overall target is reached.
+    public static let shieldAtLimit = "shieldAtLimit"
+    /// Double — interval start the person lifted the block for.
+    public static let shieldReleasedFor = "shieldReleasedFor"
+    /// Double — interval start the block was applied in. UsageMonitor.
+    public static let shieldAppliedFor = "shieldAppliedFor"
+    /// [String: Double] — per-app event name → interval it alerted in.
+    public static let perAppAlertLedger = "perAppAlertLedger"
 }

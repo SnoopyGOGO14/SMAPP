@@ -47,14 +47,16 @@ struct TargetScreen: View {
                     Divider().overlay(Color("Divider"))
 
                     Toggle(isOn: $state.alertsEnabled) {
-                        Text("Zone alerts")
+                        Text("Limit alerts")
                             .font(.subheadline.weight(.semibold))
                     }
                     .tint(.green)
                     .padding(16)
                     .onChange(of: appState.alertsEnabled) { _, on in
                         if on { NotificationManager.shared.requestPermissionIfNeeded() }
+                        guard appState.settings.alertsEnabled != on else { return }
                         appState.settings.alertsEnabled = on
+                        MonitoringScheduler.shared.restartDebounced()
                     }
 
                     NavigationLink {

@@ -19,10 +19,8 @@ final class AppState {
     var enabledTokens: [ApplicationToken] = []
     var appTargets: [SharedSettings.AppTarget] = []
     var monitoringEnabled = true
-    var alertsEnabled: Bool {
-        get { settings.alertsEnabled }
-        set { settings.alertsEnabled = newValue }
-    }
+    /// Observed, so the Target tab and Settings show the same switch.
+    var alertsEnabled = false
     var targetMode: Core.TargetMode = .daily
     var targetMinutes: Int? = 180
     /// Observed, so the Target caption follows a change in Settings
@@ -64,6 +62,7 @@ final class AppState {
         targetMode = settings.targetMode
         targetMinutes = settings.targetMinutes
         amberFraction = settings.amberFraction
+        alertsEnabled = settings.alertsEnabled
         statsPeriod = settings.statsPeriod
         if let saved = settings.selection {
             selection = saved
@@ -138,6 +137,8 @@ final class AppState {
             appTargets.append(SharedSettings.AppTarget(token: token, minutes: minutes))
         }
         settings.appTargets = appTargets
+        // Per-app alerts are scheduled from these targets.
+        MonitoringScheduler.shared.restartDebounced()
     }
 
     // MARK: - Overall target

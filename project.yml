@@ -87,6 +87,7 @@ targets:
     sources:
       - UsageMonitor
       - Shared/SharedSettings.swift
+      - Shared/SharedSettings+Alerts.swift
       - Shared/ActivityNames.swift
       - Shared/FeatureSwitches.swift
     dependencies:

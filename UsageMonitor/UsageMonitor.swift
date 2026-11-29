@@ -1,13 +1,16 @@
-// UsageMonitor — woken by the system when a checkpoint is crossed.
-// Parses the percentage from the event name, runs the sanity guard
-// (iOS 26.x early-fire issue), saves lastCheckpoint, and posts at most
-// one alert per checkpoint line per interval (AlertLedger, F4).
-// Weekly mode: only the weekly activity posts alerts; the daily activity
-// keeps saving checkpoints (F5). Foundation, DeviceActivity and
-// UserNotifications only — the ~6 MB memory ceiling allows no more.
+// UsageMonitor — woken by the system when a threshold is crossed.
+// Parses the event name, runs the sanity guard (iOS 26.x early-fire
+// issue), saves lastCheckpoint, then carries out Core.AlertPlan: at
+// most one banner per step per interval (AlertLedger, F4), per-app
+// banners, and the block at the limit. Weekly mode: only the weekly
+// activity alerts or blocks; the daily one keeps saving checkpoints
+// (F5). Each kind of alert has its own switch (Settings → Alerts).
+// Foundation, DeviceActivity, ManagedSettings and UserNotifications
+// only — the ~6 MB memory ceiling allows no more.
 
 import Foundation
 import DeviceActivity
+import ManagedSettings
 import UserNotifications
 import Core
 import os
@@ -20,11 +23,28 @@ final class UsageMonitor: DeviceActivityMonitor {
     )
     private let settings = SharedSettings()
 
+    /// A new day (or week) lifts the block; a restart part-way
+    /// through the same interval leaves it alone.
+    override func intervalDidStart(for activity: DeviceActivityName) {
+        super.intervalDidStart(for: activity)
+        let isWeekly = activity == .weekly
+        guard (settings.targetMode == .weekly) == isWeekly else { return }
+        let interval = Core.AlertPlan.intervalStart(weekly: isWeekly, weekStartsOn: settings.weekStartsOn)
+        if settings.shieldAppliedFor != interval {
+            ManagedSettingsStore().shield.applications = nil
+        }
+    }
+
     override func eventDidReachThreshold(
         _ event: DeviceActivityEvent.Name,
         activity: DeviceActivityName
     ) {
         super.eventDidReachThreshold(event, activity: activity)
+
+        if let minutes = Core.AlertPlan.perAppMinutes(from: event.rawValue) {
+            handlePerApp(name: event.rawValue, targetMinutes: minutes)
+            return
+        }
 
         guard let percent = Self.percent(from: event.rawValue) else {
             logger.debug("unrecognised event \(event.rawValue, privacy: .public)")
@@ -42,7 +62,7 @@ final class UsageMonitor: DeviceActivityMonitor {
 
         guard let target = effectiveTarget(for: mode, isWeekly: isWeekly) else { return }
 
-        let intervalStart = Self.intervalStart(weekly: isWeekly, weekStartsOn: settings.weekStartsOn)
+        let intervalStart = Core.AlertPlan.intervalStart(weekly: isWeekly, weekStartsOn: settings.weekStartsOn)
         let elapsed = Self.minutesSinceIntervalStart(weekly: isWeekly, weekStartsOn: settings.weekStartsOn)
 
         // Sanity guard: drop events that fire before real usage could have.
@@ -57,7 +77,18 @@ final class UsageMonitor: DeviceActivityMonitor {
 
         saveCheckpoint(percent: percent)
 
-        guard settings.alertsEnabled, percent == 75 || percent == 100 else { return }
+        // The block has its own switch and does not need alerts on.
+        if Core.AlertPlan.shouldShield(
+            percent: percent,
+            enabled: settings.shieldAtLimit,
+            releasedFor: settings.shieldReleasedFor,
+            interval: intervalStart
+        ) {
+            applyShield(interval: intervalStart)
+        }
+
+        guard Core.AlertPlan.alerts(percent: percent, options: settings.alertOptions),
+              let title = Core.AlertPlan.title(percent: percent, weekly: isWeekly) else { return }
 
         // Part 2: the kill switch — alerts off entirely while the
         // thresholds are under test.
@@ -73,8 +104,46 @@ final class UsageMonitor: DeviceActivityMonitor {
             return
         }
 
-        postAlert(percent: percent, weekly: isWeekly)
+        post(title: title, body: Core.AlertPlan.body, identifier: "zone.\(percent)")
         settings.lastAlert = Core.AlertRecord(intervalStart: intervalStart, percent: percent)
+    }
+
+    /// One app passed its own (daily) target: one banner per app per day.
+    private func handlePerApp(name: String, targetMinutes: Int) {
+        guard settings.alertsEnabled, settings.alertPerApp, !FeatureSwitches.alertsKillSwitch else { return }
+        let elapsed = Self.minutesSinceIntervalStart(weekly: false, weekStartsOn: settings.weekStartsOn)
+        guard Core.Checkpoint.isPlausible(
+            percent: 100,
+            targetMinutes: targetMinutes,
+            minutesSinceIntervalStart: elapsed
+        ) else {
+            logger.notice("dropped early per-app event at \(elapsed) minutes")
+            return
+        }
+        let interval = Core.AlertPlan.intervalStart(weekly: false, weekStartsOn: settings.weekStartsOn)
+        let stamp = interval.timeIntervalSince1970
+        // Earlier days' entries are dropped as the ledger is rewritten.
+        var ledger = settings.perAppAlertLedger.filter { $0.value == stamp }
+        guard Core.AlertPlan.shouldSendPerApp(ledger: ledger, name: name, interval: interval) else { return }
+        post(title: Core.AlertPlan.perAppTitle, body: Core.AlertPlan.perAppBody, identifier: name)
+        ledger[name] = stamp
+        settings.perAppAlertLedger = ledger
+    }
+
+    /// Shield every monitored app until the next interval, or until the
+    /// person lifts the block in Settings.
+    private func applyShield(interval: Date) {
+        let decoder = PropertyListDecoder()
+        let ordered = settings.defaults.data(forKey: SettingsKeys.orderedTokens)
+            .flatMap { try? decoder.decode([ApplicationToken].self, from: $0) } ?? []
+        var tokens = Set(ordered)
+        if let data = settings.defaults.data(forKey: SettingsKeys.enabledTokens),
+           let enabled = try? decoder.decode(Set<ApplicationToken>.self, from: data) {
+            tokens.formIntersection(enabled)
+        }
+        guard !tokens.isEmpty else { return }
+        ManagedSettingsStore().shield.applications = tokens
+        settings.shieldAppliedFor = interval
     }
 
     // MARK: - Helpers
@@ -96,18 +165,6 @@ final class UsageMonitor: DeviceActivityMonitor {
         return Int(name.dropFirst(4))
     }
 
-    /// The interval an alert belongs to: midnight for the daily schedule,
-    /// the week's first day 00:00 for the weekly schedule (F5).
-    static func intervalStart(weekly: Bool, weekStartsOn: Int, now: Date = Date()) -> Date {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: now)
-        guard weekly else { return today }
-        let weekday = calendar.component(.weekday, from: today)
-        var daysBack = weekday - weekStartsOn
-        if daysBack < 0 { daysBack += 7 }
-        return calendar.date(byAdding: .day, value: -daysBack, to: today) ?? today
-    }
-
     /// Minutes elapsed since the interval began.
     private static func minutesSinceIntervalStart(weekly: Bool, weekStartsOn: Int) -> Int {
         let calendar = Calendar.current
@@ -121,21 +178,18 @@ final class UsageMonitor: DeviceActivityMonitor {
         return daysElapsed * 24 * 60 + nowMinutes
     }
 
-    private func postAlert(percent: Int, weekly: Bool) {
+    private func post(title: String, body: String, identifier: String) {
         let content = UNMutableNotificationContent()
-        let noun = weekly ? "week's" : "today's"
-        if percent == 75 {
-            content.title = "About three-quarters of \(noun) target used"
-        } else {
-            content.title = "\(weekly ? "This week's" : "Today's") target reached"
-        }
-        content.body = "Figures are approximate — open the app for the accurate total."
-        content.sound = .default
+        content.title = title
+        content.body = body
+        content.sound = settings.alertSound ? .default : nil
         content.categoryIdentifier = "zone"
         content.userInfo = ["open": "apps"]
+        // "Break through Focus": shown during Focus and Do Not Disturb.
+        content.interruptionLevel = settings.alertTimeSensitive ? .timeSensitive : .active
 
         let request = UNNotificationRequest(
-            identifier: "zone.\(percent).\(UUID().uuidString)",
+            identifier: "\(identifier).\(UUID().uuidString)",
             content: content,
             trigger: nil
         )

@@ -233,9 +233,13 @@ final class SettingsKeysTests: XCTestCase {
             SettingsKeys.alertsEnabled, SettingsKeys.weekStartsOn,
             SettingsKeys.lastCheckpoint, SettingsKeys.orderedTokens, SettingsKeys.appTargets,
             SettingsKeys.detailToken, SettingsKeys.statsPeriod, SettingsKeys.lastMonitoringError,
-            SettingsKeys.lastAlert, SettingsKeys.summaryPeriod, SettingsKeys.summaryDay
+            SettingsKeys.lastAlert, SettingsKeys.summaryPeriod, SettingsKeys.summaryDay,
+            SettingsKeys.alertExtraSteps, SettingsKeys.alertOverTarget, SettingsKeys.alertPerApp,
+            SettingsKeys.alertTimeSensitive, SettingsKeys.shieldAtLimit,
+            SettingsKeys.shieldReleasedFor, SettingsKeys.shieldAppliedFor,
+            SettingsKeys.perAppAlertLedger, SettingsKeys.alertSound
         ]
-        XCTAssertEqual(Set(all).count, 17)
-        XCTAssertEqual(all.count, 17)
+        XCTAssertEqual(Set(all).count, 26)
+        XCTAssertEqual(all.count, 26)
     }
 }

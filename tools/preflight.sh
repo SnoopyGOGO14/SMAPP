@@ -99,7 +99,7 @@ for f in swift_files():
 print("PASS 3a bracket balance" if not [x for x in failures if x.startswith("3 bracket")] else "")
 
 # ---- 3b import rules
-MON_ALLOWED = {"Foundation", "DeviceActivity", "UserNotifications", "Core", "os"}
+MON_ALLOWED = {"Foundation", "DeviceActivity", "UserNotifications", "Core", "os", "ManagedSettings"}  # the block at the limit (Settings → Alerts)
 for f in swift_files():
     t = f.read_text()
     if re.search(r"import\s+SharedUI", t):

@@ -1,5 +1,6 @@
 // SettingsScreen — amber point, week start, Screen Time access status,
-// edit app selection, per-app targets list, privacy statement.
+// edit app selection, the alert switches, per-app targets list,
+// privacy statement.
 
 import SwiftUI
 import FamilyControls
@@ -121,6 +122,8 @@ struct SettingsScreen: View {
                         }
                 }
                 .background(Color("Card"), in: RoundedRectangle(cornerRadius: 24))
+
+                AlertsCard()
 
                 PerAppTargetsCard()
 
