@@ -1,5 +1,2 @@
-build: 3d6a8ce3ca65a5323bf1c2526dad027a6c558b03 success 2m run:52
-device-compile: 3d6a8ce3ca65a5323bf1c2526dad027a6c558b03 debug=success release=success run:52
-uitests: 3d6a8ce3ca65a5323bf1c2526dad027a6c558b03 success run:7
-uitests: c5c343cf605f7b69248a3bb1cf8e7674b935cac6 success run:8
-screens: c5c343cf605f7b69248a3bb1cf8e7674b935cac6 success 12m run:56
+build: 7f9dba89825a70b7661f290e30c22f4a75aba8e1 success 2m run:54
+device-compile: 7f9dba89825a70b7661f290e30c22f4a75aba8e1 debug=success release=success run:54
