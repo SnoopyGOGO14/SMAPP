@@ -1,30 +1,29 @@
-/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
-/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
-2026-11-29 02:33:04.533 appintentsmetadataprocessor[2644:12297] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
+2026-11-29 02:38:18.694 appintentsmetadataprocessor[6353:22771] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 /Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:97:13: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
+/Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:97:13: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
+/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
+2026-11-29 02:38:29.729 appintentsmetadataprocessor[7030:24443] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 02:38:32.169 appintentsmetadataprocessor[7051:24535] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+** BUILD SUCCEEDED **
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:97:13: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
-2026-11-29 02:33:13.840 appintentsmetadataprocessor[3122:13585] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 02:33:17.765 appintentsmetadataprocessor[3293:14070] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 02:38:48.544 appintentsmetadataprocessor[7153:25082] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 02:38:48.574 appintentsmetadataprocessor[7154:25089] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 02:38:50.068 appintentsmetadataprocessor[7378:25577] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
-/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
-/Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:97:13: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
-2026-11-29 02:33:33.557 appintentsmetadataprocessor[3659:15327] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 02:33:33.652 appintentsmetadataprocessor[3663:15335] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 02:33:34.803 appintentsmetadataprocessor[3678:15415] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-** BUILD SUCCEEDED **
-/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
-/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
-2026-11-29 02:33:43.308 appintentsmetadataprocessor[3784:15860] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 02:33:46.749 appintentsmetadataprocessor[4017:16423] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 02:38:59.759 appintentsmetadataprocessor[7464:25919] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 /Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:100:9: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
 /Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
-2026-11-29 02:33:54.347 appintentsmetadataprocessor[4160:16945] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-warning: All interface orientations must be supported unless the app requires full screen. (in target 'SocialTimeMonitor' from project 'SocialTimeMonitor')
+2026-11-29 02:39:03.791 appintentsmetadataprocessor[7734:26514] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 02:39:10.972 appintentsmetadataprocessor[7747:26578] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
-commit: 50411f4ab898457271d49c37ac10c6536778d277 status: success run: 48
+commit: ce8e2d87f11b415af9d1af65556c298533191d64 status: success run: 49
