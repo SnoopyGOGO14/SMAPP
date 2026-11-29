@@ -134,6 +134,29 @@ final class LiveAppUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Diagnostics"].firstMatch.waitForExistence(timeout: 5))
     }
 
+    // L8. Settings' amber point moves the Target caption and
+    // survives a relaunch.
+    func testL8AmberPointAppliesAndPersists() {
+        launchLive("-skipOnboarding", "-screen", "target")
+        let preset = app.buttons["target-preset-120"].firstMatch
+        XCTAssertTrue(preset.waitForExistence(timeout: 8))
+        preset.tap()
+        XCTAssertTrue(text(containing: "Amber from 1h 30m of 2h a day").waitForExistence(timeout: 3))
+        app.buttons["Settings"].firstMatch.tap()
+        XCTAssertTrue(text(containing: "Amber from 75%").waitForExistence(timeout: 5))
+        app.steppers.firstMatch.buttons["Increment"].firstMatch.tap()
+        XCTAssertTrue(text(containing: "Amber from 80%").waitForExistence(timeout: 3))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(text(containing: "Amber from 1h 36m of 2h a day").waitForExistence(timeout: 3),
+                      "the caption uses the new amber point")
+
+        app.terminate()
+        app.launchArguments = ["-skipOnboarding", "-screen", "settings"]
+        app.launch()
+        XCTAssertTrue(text(containing: "Amber from 80%").waitForExistence(timeout: 8),
+                      "the amber point is stored")
+    }
+
     // L7. Onboarding's last card stores the target and lands on Home.
     func testL7OnboardingStoresTarget() {
         launchLive()
