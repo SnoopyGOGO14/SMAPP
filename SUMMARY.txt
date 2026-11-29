@@ -2,28 +2,114 @@
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
-/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
-/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
+2026-11-29 23:38:18.095 appintentsmetadataprocessor[8500:27908] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 23:38:18.481 appintentsmetadataprocessor[8509:27932] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 /Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:101:13: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
+/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:78:32: warning: value 'error' was defined but never used; consider replacing with boolean test
+/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:78:32: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:101:13: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
-2026-11-29 20:43:33.137 appintentsmetadataprocessor[3151:13366] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 20:43:33.208 appintentsmetadataprocessor[3157:13377] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 20:43:34.155 appintentsmetadataprocessor[3176:13429] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 23:38:33.591 appintentsmetadataprocessor[8891:29085] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
+ 85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
+    |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 147 tests, with 0 failures (0 unexpected) in 0.035 (0.053) seconds
+	 Executed 147 tests, with 0 failures (0 unexpected) in 0.035 (0.054) seconds
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
-2026-11-29 20:43:46.706 appintentsmetadataprocessor[3365:14039] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:78:32: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:101:13: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
-2026-11-29 20:43:54.628 appintentsmetadataprocessor[3524:14482] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 20:43:56.975 appintentsmetadataprocessor[3537:14551] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 23:39:02.938 appintentsmetadataprocessor[10074:32126] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 23:39:02.977 appintentsmetadataprocessor[10075:32129] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 23:39:04.961 appintentsmetadataprocessor[10093:32194] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
-2026-11-29 20:44:09.478 appintentsmetadataprocessor[3728:15140] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-29 20:44:16.715 appintentsmetadataprocessor[4030:15926] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 23:39:16.151 appintentsmetadataprocessor[10449:33091] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 /Users/runner/work/SMAPP/SMAPP/App/Home/HomeScreen.swift:104:9: warning: application of result builder 'ViewBuilder' disabled by explicit 'return' statement
-/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:77:32: warning: value 'error' was defined but never used; consider replacing with boolean test
-2026-11-29 20:44:29.674 appintentsmetadataprocessor[4579:17521] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+/Users/runner/work/SMAPP/SMAPP/App/Target/SettingsScreen.swift:78:32: warning: value 'error' was defined but never used; consider replacing with boolean test
+2026-11-29 23:39:20.368 appintentsmetadataprocessor[10679:33581] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-29 23:39:27.594 appintentsmetadataprocessor[10791:33861] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
-commit: 14d63d04a000d51d76c4bf92af64e6fdbec209f8 status: success run: 56
+commit: dd01bc54e7c3fc871caf89a1fafb61168cd36074 status: success run: 57
