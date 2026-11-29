@@ -61,9 +61,10 @@ jobs:
             git clone -q --branch ci-logs --single-branch "$REPO" out_repo 2>/dev/null || { mkdir out_repo; cd out_repo; git init -q -b ci-logs; git remote add origin "$REPO"; cd ..; }
             mkdir -p out_repo/uitests
             cp out/ci-uitests-*.log out_repo/uitests/ 2>/dev/null || true
-            cp out/SUMMARY.txt out/STATUS.txt out_repo/uitests/ 2>/dev/null || true
+            cp out/SUMMARY.txt out_repo/uitests/ 2>/dev/null || true
             cp uitest-shots/* out_repo/uitests/ 2>/dev/null || true
-            cp out/STATUS.txt out_repo/ 2>/dev/null || true
+            # Append, never replace: the other workflows' lines must survive.
+            cat out/STATUS.txt >> out_repo/STATUS.txt 2>/dev/null || true
             cd out_repo
             git config user.name ci
             git config user.email ci@users.noreply.github.com

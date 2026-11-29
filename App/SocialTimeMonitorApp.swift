@@ -85,15 +85,6 @@ struct SocialTimeMonitorApp: App {
         .background(Color("Ground").ignoresSafeArea())
     }
 
-    /// Part 2.2: the live run's initial tab (0 without arguments).
-    var liveInitialTabForRun: Int {
-        #if DEBUG
-        return tabForScreen(DemoMode.screen)
-        #else
-        return 0
-        #endif
-    }
-
     private func tabForScreen(_ screen: String?) -> Int {
         switch screen {
         case "allapps", "summary": return 1
@@ -120,6 +111,15 @@ struct SocialTimeMonitorApp: App {
         }
     }
     #endif
+
+    /// Part 2.2: the live run's initial tab (0 without arguments).
+    var liveInitialTabForRun: Int {
+        #if DEBUG
+        return tabForScreen(DemoMode.screen)
+        #else
+        return 0
+        #endif
+    }
 
     private var mainContent: some View {
         ZStack(alignment: .top) {

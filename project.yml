@@ -109,6 +109,9 @@ targets:
     platform: iOS
     sources:
       - UITests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: SocialTimeMonitor
 
