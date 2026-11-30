@@ -10,30 +10,31 @@ then run the script to regenerate this page.
 | Add or remove apps | `App/Target/SettingsScreen.swift:115` |
 | Alerts | `App/Target/AlertsCard.swift:32` |
 | Alerts paused: under test | `App/Target/SettingsScreen.swift:107` |
-| Choose apps | `App/Home/HomeScreen.swift:164` |
+| Choose apps | `App/Home/HomeScreen.swift:169` |
 | Choose my own | `App/Onboarding/OnboardingFlow.swift:138` |
 | Continue | `App/Onboarding/OnboardingFlow.swift:28` |
 | Copy report | `App/Diagnostics/DiagnosticsScreen.swift:191` |
 | Daily | `App/Target/TargetScreen.swift:28` |
 | Daily target | `App/Demo/DemoDetailScreen.swift:145; App/Detail/AppTargetSheet.swift:21` |
 | Demo values (no live report) | `App/Diagnostics/DiagnosticsScreen.swift:104` |
-| Diagnostics (Gate A checklist) | `App/Target/SettingsScreen.swift:132` |
+| Diagnostics (Gate A checklist) | `App/Target/SettingsScreen.swift:134` |
 | Diagnostics test | `App/Diagnostics/DiagnosticsSupport.swift:68` |
 | Edit | `App/Target/PerAppTargetsCard.swift:119` |
-| Everything stays on this phone. No account, no server, no analytics. Your usage figures never leave it. | `App/Target/SettingsScreen.swift:150` |
+| Everything stays on this phone. No account, no server, no analytics. Your usage figures never leave it. | `App/Target/SettingsScreen.swift:152` |
 | EXT report | `SharedUI/DiagnosticsViews.swift:49` |
+| Facts | `App/Target/FactsCard.swift:17` |
 | If you can read this, local notifications work. | `App/Diagnostics/DiagnosticsSupport.swift:69` |
 | Limit alerts | `App/Target/TargetScreen.swift:52` |
 | Mode | `App/Target/TargetScreen.swift:27` |
 | Monitor | `App/Demo/DemoDetailScreen.swift:75; App/Detail/AppDetailScreen.swift:42` |
 | Monitoring | `App/Target/SettingsScreen.swift:75; App/Target/TargetScreen.swift:38` |
-| No apps chosen | `App/Home/HomeScreen.swift:161` |
+| No apps chosen | `App/Home/HomeScreen.swift:166` |
 | No per-app targets | `App/Target/PerAppTargetsCard.swift:28` |
 | No time recorded | `SharedUI/PlaceholderViews.swift:29` |
 | Not running | `App/Target/SettingsScreen.swift:80` |
 | Open iPhone Settings | `App/Target/AlertsCard.swift:82` |
-| Paused | `App/Home/HomeScreen.swift:151` |
-| Privacy | `App/Target/SettingsScreen.swift:146` |
+| Paused | `App/Home/HomeScreen.swift:156` |
+| Privacy | `App/Target/SettingsScreen.swift:148` |
 | Remove | `App/Target/PerAppTargetsCard.swift:125` |
 | Remove target | `App/Demo/DemoDetailScreen.swift:162; App/Detail/AppTargetSheet.swift:43; App/Target/PerAppTargetsCard.swift:203` |
 | Restart | `App/Diagnostics/DiagnosticsScreen.swift:134` |
@@ -50,7 +51,7 @@ then run the script to regenerate this page.
 | Target | `App/Target/TargetScreen.swift:22` |
 | TikTok | `App/Demo/DemoDetailScreen.swift:58; App/Detail/AppDetailScreen.swift:65` |
 | Timing… tap Stop when the rows are drawn. | `App/Diagnostics/DiagnosticsScreen.swift:140` |
-| Today | `App/Home/HomeScreen.swift:85` |
+| Today | `App/Home/HomeScreen.swift:90` |
 | Try again | `App/Target/SettingsScreen.swift:83` |
 | Week starts on | `App/Target/SettingsScreen.swift:42; App/Target/SettingsScreen.swift:45` |
 | Weekly | `App/Target/TargetScreen.swift:29` |

@@ -54,6 +54,10 @@ public enum SettingsKeys {
     public static let alertOverTarget = "alertOverTarget"
     /// A banner when one app passes its own target.
     public static let alertPerApp = "alertPerApp"
+    /// The Apps tab shows a fact each day. Default on.
+    public static let factOfDay = "factOfDay"
+    /// Banners carry a fact as their second line. Default off.
+    public static let factWithAlerts = "factWithAlerts"
     /// Banners play the alert sound. Default on.
     public static let alertSound = "alertSound"
     /// Banners break through Focus (time-sensitive).

@@ -237,9 +237,10 @@ final class SettingsKeysTests: XCTestCase {
             SettingsKeys.alertExtraSteps, SettingsKeys.alertOverTarget, SettingsKeys.alertPerApp,
             SettingsKeys.alertTimeSensitive, SettingsKeys.shieldAtLimit,
             SettingsKeys.shieldReleasedFor, SettingsKeys.shieldAppliedFor,
-            SettingsKeys.perAppAlertLedger, SettingsKeys.alertSound
+            SettingsKeys.perAppAlertLedger, SettingsKeys.alertSound,
+            SettingsKeys.factOfDay, SettingsKeys.factWithAlerts
         ]
-        XCTAssertEqual(Set(all).count, 26)
-        XCTAssertEqual(all.count, 26)
+        XCTAssertEqual(Set(all).count, 28)
+        XCTAssertEqual(all.count, 28)
     }
 }

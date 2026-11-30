@@ -21,6 +21,8 @@ final class AppState {
     var monitoringEnabled = true
     /// Observed, so the Target tab and Settings show the same switch.
     var alertsEnabled = false
+    /// Observed, so the Apps tab follows the switch in Settings.
+    var factOfDayOn = true
     var targetMode: Core.TargetMode = .daily
     var targetMinutes: Int? = 180
     /// Observed, so the Target caption follows a change in Settings
@@ -63,6 +65,7 @@ final class AppState {
         targetMinutes = settings.targetMinutes
         amberFraction = settings.amberFraction
         alertsEnabled = settings.alertsEnabled
+        factOfDayOn = settings.factOfDay
         statsPeriod = settings.statsPeriod
         if let saved = settings.selection {
             selection = saved

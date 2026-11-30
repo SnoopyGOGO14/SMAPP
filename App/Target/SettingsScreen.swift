@@ -122,6 +122,8 @@ struct SettingsScreen: View {
 
                 AlertsCard()
 
+                FactsCard()
+
                 PerAppTargetsCard()
 
                 #if DEBUG

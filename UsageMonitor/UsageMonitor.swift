@@ -108,7 +108,9 @@ final class UsageMonitor: DeviceActivityMonitor {
             return
         }
 
-        post(title: title, body: Core.AlertPlan.body, identifier: "zone.\(percent)")
+        // "Fact with each alert": the banner's second line is a fact.
+        let fact = settings.factWithAlerts ? Core.FactBank.factForAlert(percent: percent)?.text : nil
+        post(title: title, body: fact ?? Core.AlertPlan.body, identifier: "zone.\(percent)")
         settings.lastAlert = Core.AlertRecord(intervalStart: intervalStart, percent: percent)
     }
 

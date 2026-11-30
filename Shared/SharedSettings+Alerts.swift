@@ -23,6 +23,18 @@ extension SharedSettings {
         set { defaults.set(newValue, forKey: SettingsKeys.alertPerApp) }
     }
 
+    /// The Apps tab's fact of the day; on unless switched off.
+    public var factOfDay: Bool {
+        get { defaults.object(forKey: SettingsKeys.factOfDay) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: SettingsKeys.factOfDay) }
+    }
+
+    /// Banners carry a fact from the bank instead of the standard line.
+    public var factWithAlerts: Bool {
+        get { defaults.bool(forKey: SettingsKeys.factWithAlerts) }
+        set { defaults.set(newValue, forKey: SettingsKeys.factWithAlerts) }
+    }
+
     /// On unless switched off (the banners have always had a sound).
     public var alertSound: Bool {
         get { defaults.object(forKey: SettingsKeys.alertSound) as? Bool ?? true }

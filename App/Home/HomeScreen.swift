@@ -58,9 +58,14 @@ struct HomeScreen: View {
                     emptyAppsCard
                 }
                 #endif
+
+                if appState.factOfDayOn {
+                    FactCard()
+                }
             }
             .padding(.horizontal, 20)
             .padding(.top, 24)
+            .padding(.bottom, 24)
         }
         .background(Color("Ground"))
         .navigationTitle("")
