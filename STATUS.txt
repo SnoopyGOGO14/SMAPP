@@ -19,3 +19,4 @@ build: d4c66b534f4d5cb55726d262a895b89d9acbe148 success 3m run:59
 device-compile: d4c66b534f4d5cb55726d262a895b89d9acbe148 debug=success release=success run:59
 uitests: d4c66b534f4d5cb55726d262a895b89d9acbe148 success run:15
 screens: d4c66b534f4d5cb55726d262a895b89d9acbe148 success 15m run:63
+device: fcd6843b975a836ebd9397800cf180de85abf960 secrets-not-set run:22
