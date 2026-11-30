@@ -22,3 +22,4 @@ screens: d4c66b534f4d5cb55726d262a895b89d9acbe148 success 15m run:63
 device: fcd6843b975a836ebd9397800cf180de85abf960 secrets-not-set run:22
 build: fcd6843b975a836ebd9397800cf180de85abf960 success 3m run:60
 device-compile: fcd6843b975a836ebd9397800cf180de85abf960 debug=success release=success run:60
+screens: fcd6843b975a836ebd9397800cf180de85abf960 success 16m run:64
