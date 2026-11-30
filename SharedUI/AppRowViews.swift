@@ -49,13 +49,14 @@ public struct AppRowReportView: View {
         .accessibilityLabel(rowAccessibilityText)
     }
 
+    /// Green until the app is getting close to its own target, amber up
+    /// to the marker, red once past it; green when there is no target.
     private var barColor: Color {
-        let zone = Core.appZone(
+        ZoneBarStyle.color(
             usedMinutes: configuration.usedMinutes,
             targetMinutes: configuration.targetMinutes,
             amberFraction: amberFraction
         )
-        return ZoneStyle.color(for: zone)
     }
 
     private var rowAccessibilityText: String {

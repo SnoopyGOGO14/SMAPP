@@ -166,12 +166,11 @@ public struct PeriodCardView: View {
     }
 
     private func barColor(for day: AppDetailConfiguration.DayValue) -> Color {
-        let zone = Core.appZone(
+        ZoneBarStyle.color(
             usedMinutes: day.minutes,
             targetMinutes: configuration.periodTargetMinutes,
             amberFraction: amberFraction
         )
-        return ZoneStyle.color(for: zone)
     }
 
     private var accessibilityText: String {

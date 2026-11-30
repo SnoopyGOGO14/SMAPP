@@ -33,3 +33,15 @@ public enum ZoneStyle {
         return (color(for: zone), word(for: zone))
     }
 }
+
+/// Bar colour for one app: green, then amber when getting close, then
+/// red once past the marker. No target means no marker, so green.
+public enum ZoneBarStyle {
+    public static func color(usedMinutes: Double, targetMinutes: Int?, amberFraction: Double) -> Color {
+        switch Core.appBarZone(usedMinutes: usedMinutes, targetMinutes: targetMinutes, amberFraction: amberFraction) {
+        case .green: return Color(.systemGreen)
+        case .amber: return Color(.systemOrange)
+        case .red: return Color(.systemRed)
+        }
+    }
+}

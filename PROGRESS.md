@@ -9,6 +9,33 @@ device** (all Screen Time behaviour). Device gates A to D stay open.
 November, commit named in `ci-logs/STATUS.txt` (last four lines:
 build, device-compile, uitests, screens).
 
+## 30 November — pre-iPhone audit and the bar colours (owner's requests)
+
+**Bar colours.** App bars: green, amber when getting close, red once
+past the marker; an app with no target stays green (was slate). The
+overall bar keeps all three colours on show in their zones — faint
+along the track, full strength under the fill (`Core.zoneBands`,
+`Core.appBarZone`, six unit tests in `ZoneBandsTests`).
+
+**Audit: what stood between the build and the iPhone.** Fixed here:
+the device archive was Release, so the Diagnostics screen Gate A
+needs was missing (now Debug by default); export method renamed
+`debugging`; the workflow stops cleanly with `org-not-set` while
+`Config/org.txt` is the placeholder; earlier "Created via API"
+certificates are removed before each run; device logs on `ci-logs`
+are filtered and masked; an opt-in over-the-air install, because
+Apple Configurator now needs macOS 15.7+ and the owner's Mac runs
+12.7.6. `docs/owner-steps.md` corrected (Admin key role, UDID in
+Finder, Developer Mode after install, iOS 17.4+ check, early
+Family Controls distribution request); `docs/device-route.md` has
+the corrections with what is verified and what is unproven.
+
+**Still the owner's:** Developer Program enrolment; the organisation
+word; the four secrets; the iPhone's UDID; the yes or no on the
+over-the-air link. **Unproven until the first device run:** cloud
+signing of three targets in one pass, the certificate clean-up, the
+over-the-air install from a GitHub release.
+
 ## 30 November — facts: the pop-up bank in the app (owner's request)
 
 The study's 121 labelled lines are data in Core (`FactBankData.swift`,

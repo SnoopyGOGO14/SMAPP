@@ -47,7 +47,7 @@ All figures in the mock-ups are sample data. App tiles show initials because the
 
 1. "Today" and the date.
 2. One card: the day's total as the hero figure ("2h 46m"), "of 3h", one bar (scale 0 to 4/3 of the overall target, marker at the target), one status line ("Getting close · 14m left").
-3. One card of app rows, 64 pt each: icon, name, time on the right, thin bar underneath (scale 0 to 1.5 × that app's target, marker at its target). An app with no target has a slate bar and no marker. The whole row opens App detail.
+3. One card of app rows, 64 pt each: icon, name, time on the right, thin bar underneath (scale 0 to 1.5 × that app's target, marker at its target). An app with no target has a green bar and no marker (owner request, 30 Nov: bars are green, amber when getting close, red past the marker; the overall bar shows all three colours in their zones). The whole row opens App detail.
 4. Tab bar: Apps, Stats, Target.
 
 Nothing else on this screen. The per-app on/off switch lives on App detail; the master switch lives on the Target tab.

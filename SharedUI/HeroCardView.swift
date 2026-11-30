@@ -45,7 +45,14 @@ public struct HeroCardView: View {
                         targetMinutes: allowance
                     ),
                     fill: fill,
-                    height: 14
+                    height: 14,
+                    bands: Core.zoneBands(
+                        marker: Core.BarGeometry.overall(
+                            usedMinutes: configuration.usedMinutes,
+                            targetMinutes: allowance
+                        ).marker,
+                        amberFraction: amberFraction
+                    )
                 )
                 .frame(height: 24)
 
@@ -53,14 +60,14 @@ public struct HeroCardView: View {
                 // values — no string splitting, one separator.
                 statusPartsView(allowance: allowance)
             } else {
-                // No overall target: plain bar, no marker, no status line.
+                // No overall target: plain green bar, no marker, no status line.
                 BarView(
                     geometry: .perApp(
                         usedMinutes: configuration.usedMinutes,
                         targetMinutes: nil,
                         largestAppMinutes: max(configuration.usedMinutes, 60)
                     ),
-                    fill: ZoneStyle.color(for: .neutral),
+                    fill: ZoneStyle.color(for: .green),
                     height: 14
                 )
                 .frame(height: 24)

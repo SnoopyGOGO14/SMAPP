@@ -21,6 +21,12 @@ while GLM was unavailable (GLM had done Part 1 and written the tests).
   do not leak state into each other; `build.yml` and `device.yml` now
   append to `STATUS.txt` instead of replacing it; `gh run list -R
   SnoopyGOGO14/SMAPP` shows runs directly (the repo is public).
+- **Pre-iPhone audit (30 November):** `PROGRESS.md` top section and
+  `docs/device-route.md` "Corrections". The device workflow takes two
+  boxes, `configuration` (Debug default) and `ota` (off; publishing
+  the build publicly is the owner's choice — never tick it for them).
+  Bars: app bars green/amber/red by state, overall bar shows all
+  three zones at once (`SharedUI/BarView.swift`, `bands`).
 - **Alerts (added 29–30 November at the owner's request):** every
   alert type has its own switch in Settings → Alerts, including a
   block at the limit. Read `docs/alerts.md` before touching
