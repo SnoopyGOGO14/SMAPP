@@ -6,6 +6,7 @@
 // scheduled events changes.
 
 import SwiftUI
+import UIKit
 import Core
 
 struct AlertsCard: View {
@@ -23,6 +24,8 @@ struct AlertsCard: View {
     @Environment(AppState.self) private var appState
     @State private var switches = Switches()
     @State private var released = false
+    /// Limit alerts are on but iOS has notifications switched off.
+    @State private var notificationsDenied = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -31,6 +34,12 @@ struct AlertsCard: View {
                 .foregroundStyle(Color("PrimaryText"))
             VStack(spacing: 0) {
                 masterRow
+                if let note = Core.ScreenRules.alertsBlockedNote(
+                    alertsOn: appState.alertsEnabled,
+                    notificationsDenied: notificationsDenied
+                ) {
+                    blockedNote(note)
+                }
                 alertRows
                     .disabled(!appState.alertsEnabled)
                     .opacity(appState.alertsEnabled ? 1 : 0.45)
@@ -42,8 +51,16 @@ struct AlertsCard: View {
         .onChange(of: switches) { _, new in
             save(new)
         }
+        // Asks for permission on switch-on, and re-checks whenever the
+        // card appears or the switch moves.
+        .task(id: appState.alertsEnabled) {
+            guard appState.alertsEnabled else {
+                notificationsDenied = false
+                return
+            }
+            notificationsDenied = await NotificationManager.shared.isDeniedAfterAsking()
+        }
         .onChange(of: appState.alertsEnabled) { _, on in
-            if on { NotificationManager.shared.requestPermissionIfNeeded() }
             guard appState.settings.alertsEnabled != on else { return }
             appState.settings.alertsEnabled = on
             MonitoringScheduler.shared.restartDebounced()
@@ -54,6 +71,26 @@ struct AlertsCard: View {
         @Bindable var state = appState
         return row("Limit alerts", "At 75% and 100% of the target",
                    isOn: $state.alertsEnabled, id: "alert-limit")
+    }
+
+    /// Alerts are on but cannot arrive: say so, with the way to fix it.
+    private func blockedNote(_ note: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(note)
+                .font(.footnote)
+                .foregroundStyle(Color.orange)
+            Button("Open iPhone Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Color("PrimaryText"))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 12)
+        .accessibilityIdentifier("alert-blocked-note")
     }
 
     @ViewBuilder

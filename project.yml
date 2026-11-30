@@ -39,6 +39,10 @@ targets:
       - App
       - Shared
       - SharedUI
+      # The privacy manifest ships inside each bundle (it sat in
+      # Config/, in no target, so no bundle carried it).
+      - path: Config/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: Core
       - target: UsageReport
@@ -65,6 +69,8 @@ targets:
       - UsageReport
       - Shared
       - SharedUI
+      - path: Config/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: Core
     info:
@@ -90,6 +96,8 @@ targets:
       - Shared/SharedSettings+Alerts.swift
       - Shared/ActivityNames.swift
       - Shared/FeatureSwitches.swift
+      - path: Config/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: Core
     info:

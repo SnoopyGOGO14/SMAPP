@@ -161,6 +161,9 @@ struct DiagnosticsScreen: View {
     private var monitoringSection: some View {
         diagnosticsCard("Monitoring") {
             valueRow("Activities", "\(activitiesCount)")
+            valueRow("Restarts from settings", "\(MonitoringScheduler.shared.settingsRestarts)")
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("diag-restarts")
             valueRow("Last checkpoint", appState.settings.lastCheckpoint.map { "\($0.percent)% \($0.date)" } ?? "none")
             valueRow("Last alert", appState.settings.lastAlert.map { "\($0.percent)% at \($0.intervalStart)" } ?? "none")
             valueRow("Last error", appState.settings.lastMonitoringError ?? "none")

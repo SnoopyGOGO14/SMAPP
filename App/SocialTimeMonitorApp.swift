@@ -16,6 +16,12 @@ struct SocialTimeMonitorApp: App {
     var body: some Scene {
         WindowGroup {
             content
+                // The one listener for the picker, on every route:
+                // on Home's apps card it was absent whenever no apps
+                // were chosen, so a first choice was never saved.
+                .onChange(of: appState.selection) { _, _ in
+                    appState.syncFromSelection()
+                }
         }
     }
 
@@ -154,6 +160,8 @@ struct SocialTimeMonitorApp: App {
                 OnboardingFlow()
             } else {
                 RootTabs(initialTab: liveInitialTabForRun)
+                    // A new day rebuilds the tabs and their filters.
+                    .id(appState.dayStamp)
             }
         }
         .environment(appState)
@@ -169,6 +177,7 @@ struct SocialTimeMonitorApp: App {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 appState.refreshAuthorizationStatus()
+                appState.refreshDay()
             }
         }
     }

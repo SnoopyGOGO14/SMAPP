@@ -1,6 +1,6 @@
 // Filters — builds one DeviceActivityFilter per report context:
 // iPhone only, enabled tokens (or a single token), segment and interval
-// from Core.PeriodMath / the 7-day window the design shows.
+// from Core (PeriodDays for detail periods, SummaryPeriod for Summary).
 
 import Foundation
 import DeviceActivity
@@ -10,35 +10,28 @@ import Core
 
 enum Filters {
 
-    private static func weekStartsOnToday(calendar: Calendar, days: Int, now: Date = Date()) -> DateInterval {
-        let today = calendar.startOfDay(for: now)
-        let start = calendar.date(byAdding: .day, value: -(days - 1), to: today) ?? today
-        return DateInterval(start: start, end: min(now, calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: today) ?? now)))
-    }
-
-    private static func weekToDate(calendar: Calendar, weekStartsOn: Int, now: Date) -> DateInterval {
-        let today = calendar.startOfDay(for: now)
-        let weekday = calendar.component(.weekday, from: today)
-        var daysBack = weekday - weekStartsOn
-        if daysBack < 0 { daysBack += 7 }
-        let start = calendar.date(byAdding: .day, value: -daysBack, to: today) ?? today
-        return DateInterval(start: start, end: now)
-    }
-
+    /// The interval a detail period filters on. Week and month come
+    /// from Core.PeriodDays — the calendar week from the chosen start
+    /// day (the week Home, Summary and the weekly target use; it was
+    /// the last seven days) and the calendar month.
     static func interval(for period: Core.Period, calendar: Calendar = .current, now: Date = Date()) -> DateInterval {
         switch period {
         case .hour, .day:
             return calendar.dateInterval(of: .day, for: now)
                 ?? DateInterval(start: calendar.startOfDay(for: now), duration: 86_400)
-        case .week:
-            return weekStartsToday(calendar: calendar, now: now)
-        case .month:
-            return PeriodMath.dateInterval(for: .month, calendar: calendar, now: now)
+        case .week, .month:
+            return Core.PeriodDays.interval(
+                month: period == .month,
+                weekStartsOn: SharedSettings().weekStartsOn,
+                now: now,
+                calendar: calendar
+            )
         }
     }
 
-    private static func weekStartsToday(calendar: Calendar, now: Date) -> DateInterval {
-        return weekStartsOnToday(calendar: calendar, days: 7, now: now)
+    private static func weekToDate(calendar: Calendar, weekStartsOn: Int, now: Date) -> DateInterval {
+        let start = Core.PeriodProgress.weekStart(weekStartsOn: weekStartsOn, now: now, calendar: calendar)
+        return DateInterval(start: start, end: now)
     }
 
     private static func make(

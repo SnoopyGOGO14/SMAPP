@@ -57,6 +57,18 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee ci-build-full.log
 
+      # Review finding 12: the privacy manifest must ship in the app
+      # and in both extensions.
+      - name: Privacy manifest in every bundle
+        run: |
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -type d -name "SocialTimeMonitor.app" -path "*iphonesimulator*" | head -1)
+          n=$(find "$APP" -name PrivacyInfo.xcprivacy | wc -l | tr -d ' ')
+          echo "privacy manifests in the app bundle: $n of 3 ($APP)" | tee ci-privacy.log
+          if [ "$n" != "3" ]; then
+            echo "error: PrivacyInfo.xcprivacy missing from a bundle" | tee -a ci-privacy.log
+            exit 1
+          fi
+
       - name: Build for device, Debug (Part 1.1)
         run: |
           set -o pipefail

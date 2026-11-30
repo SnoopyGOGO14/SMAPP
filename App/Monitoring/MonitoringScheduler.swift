@@ -21,6 +21,10 @@ final class MonitoringScheduler {
 
     private let center = DeviceActivityCenter()
     private var restartTask: Task<Void, Never>?
+    /// Restarts caused by a settings change since launch (Diagnostics
+    /// shows it; the UI tests read it). A screen merely appearing must
+    /// leave it alone.
+    private(set) var settingsRestarts = 0
     private let logger = Logger(
         subsystem: Bundle.main.bundleIdentifier ?? "com.YOURORG.socialtimemonitor",
         category: "MonitoringScheduler"
@@ -32,6 +36,7 @@ final class MonitoringScheduler {
         restartTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 1_000_000_000)
             guard !Task.isCancelled else { return }
+            self?.settingsRestarts += 1
             self?.restart()
         }
     }
@@ -60,6 +65,9 @@ final class MonitoringScheduler {
             return
         }
 
+        // Cleared once here, not per schedule: the weekly start used
+        // to erase a failure the daily start had just recorded.
+        settings.lastMonitoringError = nil
         let tokens = Set(enabled)
         let mode = settings.targetMode
         let dailyTarget = mode == .daily ? target : Core.TargetMath.toDaily(fromWeeklyMinutes: target)
@@ -103,7 +111,6 @@ final class MonitoringScheduler {
     ) {
         do {
             try center.startMonitoring(name, during: schedule, events: events)
-            SharedSettings().lastMonitoringError = nil
         } catch {
             // F6: visible, not swallowed.
             logger.error("startMonitoring \(name.rawValue, privacy: .public) failed: \(String(describing: error), privacy: .public)")

@@ -41,7 +41,9 @@ struct TargetScreen: View {
                     .tint(.green)
                     .padding(16)
                     .onChange(of: appState.monitoringEnabled) { _, on in
-                        appState.settings.monitoringEnabled = on
+                        // Stops or starts the schedules — the switch
+                        // used to store a flag and nothing else.
+                        appState.setMonitoringEnabled(on)
                     }
 
                     Divider().overlay(Color("Divider"))

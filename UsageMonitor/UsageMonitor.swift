@@ -41,6 +41,10 @@ final class UsageMonitor: DeviceActivityMonitor {
     ) {
         super.eventDidReachThreshold(event, activity: activity)
 
+        // Paused in the app: no banner and no block, even if a
+        // schedule is still winding down.
+        guard settings.monitoringEnabled else { return }
+
         if let minutes = Core.AlertPlan.perAppMinutes(from: event.rawValue) {
             handlePerApp(name: event.rawValue, targetMinutes: minutes)
             return

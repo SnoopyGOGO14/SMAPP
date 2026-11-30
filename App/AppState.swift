@@ -90,25 +90,26 @@ final class AppState {
 
     // MARK: - Selection
 
-    /// Called after the picker closes: keeps existing row order, appends
-    /// new apps, drops removed ones from order, switches and targets.
+    /// Called whenever the picker's selection changes (one listener,
+    /// at the app's root). Core.SelectionMerge holds the rules: kept
+    /// apps keep their order and switch, new apps arrive switched on,
+    /// removed apps leave everything. Monitoring then restarts so the
+    /// thresholds count the new set.
     func syncFromSelection() {
-        let available = Array(selection.applicationTokens)
-        let cleaned = Core.TokenCleanup.cleanup(
+        let merged = Core.SelectionMerge.merge(
             ordered: orderedTokens,
-            enabled: enabledTokens.isEmpty && orderedTokens.isEmpty ? available : enabledTokens,
+            enabled: enabledTokens,
             targets: appTargets.map { ($0.token, $0.minutes) },
-            available: available
+            available: Array(selection.applicationTokens)
         )
-        orderedTokens = cleaned.ordered + available.filter { !cleaned.ordered.contains($0) }
-        enabledTokens = cleaned.enabled.isEmpty && enabledTokens.isEmpty
-            ? orderedTokens
-            : cleaned.enabled
-        appTargets = cleaned.targets.map { SharedSettings.AppTarget(token: $0.token, minutes: $0.minutes) }
+        orderedTokens = merged.ordered
+        enabledTokens = merged.enabled
+        appTargets = merged.targets.map { SharedSettings.AppTarget(token: $0.token, minutes: $0.minutes) }
         settings.orderedTokens = orderedTokens
         settings.enabledTokens = enabledTokens
         settings.appTargets = appTargets
         settings.selection = selection
+        MonitoringScheduler.shared.restartDebounced()
     }
 
     // MARK: - Per-app
@@ -144,7 +145,9 @@ final class AppState {
     // MARK: - Overall target
 
     func setTargetMode(_ mode: Core.TargetMode) {
-        if let current = targetMinutes, mode != targetMode {
+        // Unchanged: nothing to store and no reason to restart.
+        guard mode != targetMode else { return }
+        if let current = targetMinutes {
             switch mode {
             case .weekly:
                 targetMinutes = Core.TargetMath.toWeekly(fromDailyMinutes: current)
@@ -159,8 +162,27 @@ final class AppState {
     }
 
     func setTargetMinutes(_ minutes: Int?) {
+        // Unchanged (the stepper settling on appear): no restart —
+        // a restart lifts the block and re-arms every threshold.
+        guard minutes != targetMinutes else { return }
         targetMinutes = minutes
         settings.targetMinutes = minutes
+        MonitoringScheduler.shared.restartDebounced()
+    }
+
+    /// The master switch: off stops the schedules (and lifts the
+    /// block); on starts them again.
+    func setMonitoringEnabled(_ on: Bool) {
+        monitoringEnabled = on
+        guard settings.monitoringEnabled != on else { return }
+        settings.monitoringEnabled = on
+        MonitoringScheduler.shared.restartDebounced()
+    }
+
+    /// The weekly schedule and the week's totals follow this day.
+    func setWeekStartsOn(_ weekday: Int) {
+        guard settings.weekStartsOn != weekday else { return }
+        settings.weekStartsOn = weekday
         MonitoringScheduler.shared.restartDebounced()
     }
 
@@ -184,51 +206,21 @@ final class AppState {
         syncFromSelection()
     }
 
-    // MARK: - Access banner (Block I2)
-
-    static let openAppPicker = Notification.Name("openAppPicker")
-    static let openTargetTab = Notification.Name("openTargetTab")
-
-    var showAccessBanner: Bool {
-        if showOnboarding { return false }
-        return !hasAccess || orderedTokens.isEmpty
-    }
-
-    var bannerMessage: String {
-        if !hasAccess { return "Screen Time access is off" }
-        return "No apps chosen"
-    }
-
-    var bannerActionTitle: String {
-        if !hasAccess { return "Allow" }
-        return "Choose apps"
-    }
-
-    func runBannerAction() {
-        if hasAccess {
-            NotificationCenter.default.post(name: Self.openAppPicker, object: nil)
-        } else {
-            Task { await requestAuthorization() }
-        }
-    }
-
     // MARK: - Day rollover (Block I8)
 
-    private(set) var dayStamp: String = ""
+    /// The tabs are rebuilt when this changes, so every report asks
+    /// for the new day's interval (nothing read it before).
+    private(set) var dayStamp = Core.ScreenRules.dayStamp()
 
-    @MainActor
+    /// Called every minute while open and on each return to the front.
+    func refreshDay() {
+        let today = Core.ScreenRules.dayStamp()
+        if today != dayStamp { dayStamp = today }
+    }
+
     func startDayRolloverWatch() {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        dayStamp = formatter.string(from: Date())
         Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                guard let self else { return }
-                let today = formatter.string(from: Date())
-                if today != self.dayStamp {
-                    self.dayStamp = today
-                }
-            }
+            Task { @MainActor in self?.refreshDay() }
         }
     }
 }

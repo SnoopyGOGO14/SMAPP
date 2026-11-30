@@ -118,6 +118,28 @@ for f in swift_files():
         if bad:
             failures.append(f"3 UsageMonitor disallowed imports {sorted(bad)} in {f}")
 
+# ---- 3w wiring the simulator cannot exercise (30 Nov review):
+# the picker, the report extension and real tokens never run there,
+# so these fixes are held in place by reading the source.
+def text(path):
+    return pathlib.Path(path).read_text()
+listeners = [str(f) for f in swift_files() if "onChange(of: appState.selection)" in f.read_text()]
+if listeners != ["App/SocialTimeMonitorApp.swift"]:
+    failures.append(f"3 wiring: the selection listener must live once, at the app root (found {listeners})")
+sync = text("App/AppState.swift").split("func syncFromSelection()")[1].split("\n    }")[0]
+if "restartDebounced()" not in sync or "SelectionMerge.merge" not in sync:
+    failures.append("3 wiring: syncFromSelection must merge through Core and restart monitoring")
+if text("UsageReport/UsageReportExtension.swift").count("amberFraction: SharedSettings().amberFraction") != 3:
+    failures.append("3 wiring: the report's three zone views must be given the stored amber point")
+if "guard settings.monitoringEnabled else" not in text("UsageMonitor/UsageMonitor.swift"):
+    failures.append("3 wiring: UsageMonitor must stand down while monitoring is paused")
+if "setMonitoringEnabled(on)" not in text("App/Target/TargetScreen.swift"):
+    failures.append("3 wiring: the Monitoring switch must go through setMonitoringEnabled")
+if text("project.yml").count("Config/PrivacyInfo.xcprivacy") != 3:
+    failures.append("3 wiring: the privacy manifest must be a resource of all three targets")
+if ".id(appState.dayStamp)" not in text("App/SocialTimeMonitorApp.swift"):
+    failures.append("3 wiring: the tabs must be rebuilt when the day changes")
+
 # ---- 3c size + force unwraps
 # The 250-line rule covers the Core package's sources and tests too
 # (a 258-line test file slipped through when only targets were checked).

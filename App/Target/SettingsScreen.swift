@@ -52,7 +52,7 @@ struct SettingsScreen: View {
                     }
                     .padding(16)
                     .onChange(of: weekStartIndex) { _, newValue in
-                        appState.settings.weekStartsOn = newValue
+                        appState.setWeekStartsOn(newValue)
                     }
                 }
                 .background(Color("Card"), in: RoundedRectangle(cornerRadius: 24))
@@ -75,7 +75,7 @@ struct SettingsScreen: View {
                         Text("Monitoring")
                             .font(.subheadline.weight(.semibold))
                         Spacer()
-                        if let error = appState.settings.lastMonitoringError {
+                        if appState.settings.lastMonitoringError != nil {
                             VStack(alignment: .trailing, spacing: 4) {
                                 Text("Not running")
                                     .font(.subheadline)
@@ -117,9 +117,6 @@ struct SettingsScreen: View {
                         .foregroundStyle(Color("PrimaryText"))
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .padding(.horizontal, 16)
-                        .onChange(of: appState.selection) { _, _ in
-                            appState.syncFromSelection()
-                        }
                 }
                 .background(Color("Card"), in: RoundedRectangle(cornerRadius: 24))
 
@@ -176,10 +173,11 @@ struct SettingsScreen: View {
         #if DEBUG
         if DemoMode.isEnabled { return nil }
         #endif
-        if !appState.monitoringEnabled { return "Paused" }
-        if !appState.hasAccess { return "Needs access" }
-        if appState.enabledTokens.isEmpty { return "No apps chosen" }
-        if appState.targetMinutes == nil { return "No target set" }
-        return nil
+        return Core.ScreenRules.monitoringIdleReason(
+            monitoringOn: appState.monitoringEnabled,
+            hasAccess: appState.hasAccess,
+            enabledApps: appState.enabledTokens.count,
+            hasTarget: appState.targetMinutes != nil
+        )
     }
 }

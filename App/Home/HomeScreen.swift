@@ -92,16 +92,19 @@ struct HomeScreen: View {
         }
     }
 
-    @ViewBuilder
-    /// Z1: with no apps chosen there is nothing to total — the empty
-    /// state replaces the hero (no figure, no bar).
+    /// Z1: with no apps chosen — or every app switched off — there is
+    /// nothing to total (a report filtered on no apps would count the
+    /// whole phone), so the hero is not drawn.
     private var showsHeroCard: Bool {
         #if DEBUG
         if DemoMode.isEnabled {
             return DemoMode.state != .noapps
         }
         #endif
-        return !appState.orderedTokens.isEmpty
+        return Core.ScreenRules.showsTotals(
+            chosenApps: appState.orderedTokens.count,
+            enabledApps: appState.enabledTokens.count
+        )
     }
 
     /// V1/Part 2: demo states drive the branch — `notarget` shows the
@@ -181,9 +184,6 @@ struct HomeScreen: View {
             #endif
         }
         .background(Color("Card"), in: RoundedRectangle(cornerRadius: 24))
-        .onChange(of: appState.selection) { _, _ in
-            appState.syncFromSelection()
-        }
     }
 
     private var tokensRows: some View {

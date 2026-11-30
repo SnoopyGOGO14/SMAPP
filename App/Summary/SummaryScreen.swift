@@ -223,8 +223,8 @@ struct SummaryScreen: View {
 
     @ViewBuilder
     private var liveReport: some View {
-        if appState.orderedTokens.isEmpty {
-            EmptyNoteCard(text: "No apps chosen yet. Choose them on the Apps tab.")
+        if let note = Core.ScreenRules.summaryNote(chosenApps: appState.orderedTokens.count, enabledApps: appState.enabledTokens.count) {
+            EmptyNoteCard(text: note)
                 .accessibilityIdentifier("summary-empty")
         } else {
             liveReportView

@@ -1,5 +1,6 @@
 // AppDetailScene — today's card plus the chosen period card and the two
-// stats, for the single app the app filtered on. Z3: on Daily the
+// stats, for the single app the app filtered on. Weeks and months show
+// every day of the calendar period (Core.PeriodDays). Z3: on Daily the
 // period card is the day hour by hour (24 hourly segments from the
 // filter), with no target rule and hourly stats.
 
@@ -84,32 +85,31 @@ struct AppDetailScene: DeviceActivityReportScene {
         calendar: Calendar,
         settings: SharedSettings
     ) -> AppDetailConfiguration {
-        // Fill any gap days between the first and last day with zeros so
-        // the bar chart shows every day of the period.
-        var daySeconds: [(start: Date, seconds: TimeInterval)] = []
-        if let first = daily.first, let last = daily.last {
-            var cursor = first.dayStart
-            var index = 0
-            while cursor <= last.dayStart {
-                if index < daily.count && daily[index].dayStart == cursor {
-                    daySeconds.append((cursor, daily[index].seconds))
-                    index += 1
-                } else {
-                    daySeconds.append((cursor, 0))
-                }
-                guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
-                cursor = next
-            }
+        // Every day of the calendar week or month gets a bar, zero
+        // where the app was not used (Core.PeriodDays). Only days
+        // with usage arrive in the data, so first-to-last filling
+        // dropped the unused days at either end.
+        let now = Date()
+        let starts = Core.PeriodDays.dayStarts(
+            month: settings.statsPeriod == .month,
+            weekStartsOn: settings.weekStartsOn,
+            now: now,
+            calendar: calendar
+        )
+        var totals: [Date: Double] = [:]
+        for entry in daily {
+            totals[entry.dayStart, default: 0] += entry.seconds
         }
+        let filled = Core.PeriodDays.fill(dayStarts: starts, totals: totals, now: now, calendar: calendar)
+        let daySeconds = zip(starts, filled.values).map { pair in (start: pair.0, seconds: pair.1) }
 
-        let todayStart = calendar.startOfDay(for: Date())
-        let todaySeconds = daily.last(where: { $0.dayStart == todayStart })?.seconds
-            ?? daySeconds.last(where: { $0.start == todayStart })?.seconds
-            ?? 0
+        let todayStart = calendar.startOfDay(for: now)
+        let todaySeconds = daySeconds.last(where: { $0.start == todayStart })?.seconds ?? 0
         let periodSeconds = daySeconds.reduce(0) { $0 + $1.seconds }
 
+        // Statistics count the days that have begun, not the future.
         let stats = Core.periodStats(
-            dailyMinutes: daySeconds.map { Int(($0.seconds / 60).rounded()) },
+            dailyMinutes: daySeconds.prefix(filled.elapsed).map { Int(($0.seconds / 60).rounded()) },
             targetMinutes: target ?? Int.max
         )
 

@@ -69,9 +69,6 @@ struct OnboardingFlow: View {
         }
         .background(Color("Ground").ignoresSafeArea())
         .familyActivityPicker(isPresented: $showPicker, selection: pickerBinding)
-        .onChange(of: appState.selection) { _, _ in
-            appState.syncFromSelection()
-        }
         #if DEBUG
         .onAppear { DemoMarker.mark("onboarding") }
         #endif
