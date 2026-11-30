@@ -9,6 +9,16 @@ device** (all Screen Time behaviour). Device gates A to D stay open.
 November, commit named in `ci-logs/STATUS.txt` (last four lines:
 build, device-compile, uitests, screens).
 
+## 30 November — facts: the pop-up bank in the app (owner's request)
+
+The study's 121 labelled lines are data in Core (`FactBankData.swift`,
+`FactBank.swift`). Apps tab: a "Fact of the day" card (same line all
+day, label beside it, tap for another). Alerts: optionally a fact as
+the banner's second line. Two switches in Settings → Facts (day: on;
+with alerts: off, follows Limit alerts). Reference: `docs/alerts.md`,
+"Facts". Evidence (`d4c66b5`): build + device-compile green, 174 unit
+tests (10 new), UI tests F1–F4, full manifest re-captured.
+
 ## 30 November — whole-app code review, findings 1–13 fixed
 
 A read-through of every source file found thirteen faults the tests

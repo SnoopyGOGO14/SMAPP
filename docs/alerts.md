@@ -75,3 +75,28 @@ Tapping any banner opens the Apps tab.
 - **unverified on device**: any banner actually arriving, its sound,
   breaking through Focus, the block appearing and lifting. These are
   Gate C (`docs/device-checks.md`, A12–A12f).
+
+## Facts (added 30 November)
+
+The pop-up bank from the study "The Scroll Ledger" is in the app as
+data: `Packages/Core/Sources/Core/FactBankData.swift`, one fact per
+line, `theme|label|text` (121 lines; labels D Documented, R Reported,
+A Arithmetic, C Claimed). `FactBank.swift` picks the line: a fixed
+rotation, so every fact comes round before any repeats.
+
+| Switch (Settings → Facts) | Does | Default | Stored as |
+| --- | --- | --- | --- |
+| Fact of the day | A card at the foot of the Apps tab: the same line all day, its label beside it; a tap shows another | **on** | `factOfDay` |
+| Fact with each alert | The banner's second line is a fact instead of "Figures are approximate…". Follows Limit alerts. | off | `factWithAlerts` |
+
+- Different alerts on one day carry different lines, and none repeats
+  that day's card. Per-app banners keep their own second line.
+- To change the bank, edit lines in `FactBankData.swift`; the unit
+  tests hold the count (update it), the 25-word limit, one label per
+  line, no duplicates, and that a Claimed line is a question or opens
+  "Some hold that".
+- **tested**: `FactBankTests` (10). **behaves**: `FactsUITests` F1–F4
+  on the real app. **unverified on device**: a banner carrying a fact.
+- Before a public release, re-check the lines the study marks as not
+  re-opened at source (all labelled Reported).
+

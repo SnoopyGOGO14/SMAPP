@@ -26,6 +26,9 @@ while GLM was unavailable (GLM had done Part 1 and written the tests).
   block at the limit. Read `docs/alerts.md` before touching
   `Core.AlertPlan`, `MonitoringScheduler` or `UsageMonitor`. Held for
   later: the custom block screen (`docs/later.md`).
+- **Facts (30 November):** the pop-up bank is data in
+  `Core/FactBankData.swift`; Settings → Facts has its two switches.
+  See `docs/alerts.md`, "Facts".
 - **Code review, 30 November:** thirteen faults fixed (`PROGRESS.md`,
   top). New rules live in `Core.SelectionMerge`, `Core.PeriodDays`
   and `Core.ScreenRules`; `tools/preflight.sh` section 3w holds the
