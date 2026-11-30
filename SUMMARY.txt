@@ -1,10 +1,10 @@
-/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
-/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
-2026-11-30 19:33:06.388 appintentsmetadataprocessor[3665:15156] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-30 19:33:06.438 appintentsmetadataprocessor[3671:15169] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-30 19:33:07.564 appintentsmetadataprocessor[3694:15276] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
+2026-11-30 23:10:05.362 appintentsmetadataprocessor[3259:13706] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-30 23:10:05.403 appintentsmetadataprocessor[3260:13708] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-30 23:10:08.007 appintentsmetadataprocessor[3314:13908] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
    |             `- warning: code after 'return' will never be executed
@@ -28,6 +28,8 @@
    |             `- warning: code after 'return' will never be executed
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
    |             `- warning: code after 'return' will never be executed
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
+   |             `- warning: code after 'return' will never be executed
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
  85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
     |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
@@ -64,54 +66,55 @@
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
  85 |     public static func monitoringStatus(activities: Int, error: String?) -> Status {
     |                `- warning: value 'error' was defined but never used; consider replacing with boolean test [#no-usage]
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.007) seconds
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-	 Executed 7 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
-	 Executed 11 tests, with 0 failures (0 unexpected) in 0.007 (0.011) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
 	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.008 (0.010) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.011 (0.014) seconds
 	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
-	 Executed 17 tests, with 0 failures (0 unexpected) in 0.008 (0.011) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.008 (0.012) seconds
 	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
 	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.009) seconds
 	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
 	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
-	 Executed 174 tests, with 0 failures (0 unexpected) in 0.080 (0.115) seconds
-	 Executed 174 tests, with 0 failures (0 unexpected) in 0.080 (0.120) seconds
-/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
+	 Executed 180 tests, with 0 failures (0 unexpected) in 0.091 (0.129) seconds
+	 Executed 180 tests, with 0 failures (0 unexpected) in 0.091 (0.130) seconds
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
-2026-11-30 19:33:33.534 appintentsmetadataprocessor[4243:16927] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-30 19:33:33.572 appintentsmetadataprocessor[4244:16928] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-30 19:33:36.005 appintentsmetadataprocessor[4469:17427] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+/Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
+2026-11-30 23:10:39.747 appintentsmetadataprocessor[4019:15959] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-30 23:10:39.858 appintentsmetadataprocessor[4024:15971] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-30 23:10:43.305 appintentsmetadataprocessor[4078:16203] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/DiagnosticsLogic.swift:86:16: warning: value 'error' was defined but never used; consider replacing with boolean test
 /Users/runner/work/SMAPP/SMAPP/Packages/Core/Sources/Core/SummaryPeriod.swift:44:13: warning: code after 'return' will never be executed
-2026-11-30 19:33:56.239 appintentsmetadataprocessor[5248:19657] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-30 19:34:02.751 appintentsmetadataprocessor[5506:20319] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-2026-11-30 19:34:17.471 appintentsmetadataprocessor[5808:21280] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-30 23:11:02.966 appintentsmetadataprocessor[4989:18539] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-30 23:11:11.164 appintentsmetadataprocessor[5246:19269] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-11-30 23:11:25.537 appintentsmetadataprocessor[5531:20047] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 ** BUILD SUCCEEDED **
-commit: d4c66b534f4d5cb55726d262a895b89d9acbe148 status: success run: 59
+commit: fcd6843b975a836ebd9397800cf180de85abf960 status: success run: 60
