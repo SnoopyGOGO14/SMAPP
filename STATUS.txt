@@ -17,3 +17,4 @@ device-compile: b608f6e2c1d4f237f5e4a42a126e73c1d0655013 debug=success release=s
 uitests: b608f6e2c1d4f237f5e4a42a126e73c1d0655013 success run:14
 build: d4c66b534f4d5cb55726d262a895b89d9acbe148 success 3m run:59
 device-compile: d4c66b534f4d5cb55726d262a895b89d9acbe148 debug=success release=success run:59
+uitests: d4c66b534f4d5cb55726d262a895b89d9acbe148 success run:15
