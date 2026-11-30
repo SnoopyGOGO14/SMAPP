@@ -14,12 +14,15 @@ kinds of evidence, all from GitHub's Mac (Xcode 26.6):
 2. **The real app runs** (no sample data) in the simulator: first
    launch, onboarding, the empty states and the access banner — six
    live captures, the process alive after each.
-3. **25 automated UI tests pass** — 13 tap through the demo screens
+3. **30 automated UI tests pass** — 13 tap through the demo screens
    (tabs, rows, period tabs, day focus, target sheet, switches,
-   onboarding, persistence) and 12 drive the real app (L1–L8: first
+   onboarding, persistence) and 17 drive the real app (L1–L8: first
    launch, empty states, target, daily/weekly conversion, master
    switch, Settings, Diagnostics, amber point, relaunch; A1–A4: the
-   alert switches).
+   alert switches; R4–R13: the code-review fixes). 164 unit tests.
+5. **A whole-app code review (30 November)** found thirteen faults
+   in the paths a simulator cannot reach; all are fixed — the table
+   is at the top of `PROGRESS.md`.
 4. **Alerts, each on its own switch** (30 November, at the owner's
    request): Settings → Alerts — `docs/alerts.md` says what each does
    and what is proven.

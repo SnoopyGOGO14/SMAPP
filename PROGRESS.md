@@ -9,6 +9,36 @@ device** (all Screen Time behaviour). Device gates A to D stay open.
 November, commit named in `ci-logs/STATUS.txt` (last four lines:
 build, device-compile, uitests, screens).
 
+## 30 November — whole-app code review, findings 1–13 fixed
+
+A read-through of every source file found thirteen faults the tests
+could not see (they need real apps, the picker or the report
+extension). All fixed in `b608f6e`; evidence: build + device-compile
+debug and release green, **164 unit tests**, **30 of 30 UI tests**,
+privacy manifest counted in the built app (3 of 3).
+
+| # | Fault | Fix | Held by |
+| --- | --- | --- | --- |
+| 1 | Choosing apps from an empty Home was never saved (the listener sat on the apps card) | One listener at the app root | preflight wiring check |
+| 2 | A changed selection never restarted monitoring | `syncFromSelection` restarts | wiring check |
+| 3 | Apps added later arrived switched off; all-off + add switched all on | `Core.SelectionMerge` | 6 unit tests |
+| 4 | The Monitoring switch only stored a flag | `setMonitoringEnabled` restarts (stops); UsageMonitor stands down while paused | UI test R4, wiring check |
+| 5 | Opening the Target tab restarted monitoring (and lifted the block) | No restart without a change | UI tests R5 ×2 |
+| 6 | "Amber from" never reached the real report views | Extension passes the stored amber point | wiring check |
+| 7 | App detail dropped unused days at the period's edges | `Core.PeriodDays`: every day a bar, stats over days begun | 4 unit tests |
+| 8 | Detail "Weekly" was the last 7 days; elsewhere the calendar week | Detail uses the calendar week from the chosen start | unit tests |
+| 9 | Every app off → totals would count the whole phone | Hero and Summary hidden, with a note | 2 unit tests |
+| 10 | Midnight refresh was dead code | Tabs rebuilt when the day stamp changes; checked each minute and on return | unit test, wiring check |
+| 11 | Week-start change left the weekly schedule alone | `setWeekStartsOn` restarts | UI test R11 |
+| 12 | Privacy manifest in no target | A resource of all three targets | build step counts 3 |
+| 13 | Alerts on with notifications refused: silent | A note with "Open iPhone Settings" | unit test, UI test R13 |
+
+Also: Diagnostics shows "Restarts from settings" (the tests read
+it); a daily start failure is no longer erased by a weekly success.
+Unfixed, low: day pills use UK time while data uses the phone's zone;
+catch-up banners when alerts are switched on late; "Choose my own"
+sets 3h; one report per Home row may be heavy with many apps.
+
 ## 29–30 November — alerts, each on its own switch (owner's request)
 
 Plan agreed with the owner first; reference: `docs/alerts.md`.

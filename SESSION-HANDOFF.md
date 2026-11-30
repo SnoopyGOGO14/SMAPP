@@ -26,6 +26,11 @@ while GLM was unavailable (GLM had done Part 1 and written the tests).
   block at the limit. Read `docs/alerts.md` before touching
   `Core.AlertPlan`, `MonitoringScheduler` or `UsageMonitor`. Held for
   later: the custom block screen (`docs/later.md`).
+- **Code review, 30 November:** thirteen faults fixed (`PROGRESS.md`,
+  top). New rules live in `Core.SelectionMerge`, `Core.PeriodDays`
+  and `Core.ScreenRules`; `tools/preflight.sh` section 3w holds the
+  wiring a simulator cannot exercise — do not remove those checks.
+  Detail "Weekly" is now the calendar week, like everywhere else.
 - **Nothing left that the cloud can prove.** The next step is the
   owner's: Developer Program membership, then `docs/owner-steps.md`
   (four secrets → `[device]` run → install → Diagnostics report →
