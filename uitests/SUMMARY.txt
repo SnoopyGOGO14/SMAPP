@@ -1,23 +1,23 @@
-commit: dd01bc54e7c3fc871caf89a1fafb61168cd36074 run: 12
-passed: 25
+commit: b608f6e2c1d4f237f5e4a42a126e73c1d0655013 run: 14
+passed: 30
 failed: 0
-Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL2EmptyHomeAndTabs]' passed (26.884 seconds).
-Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL3TargetStoresAndPersists]' passed (22.828 seconds).
-Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL4WeeklyModeConvertsTarget]' passed (20.702 seconds).
-Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL5MasterSwitchPausesHome]' passed (27.555 seconds).
-Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL6SettingsAndDiagnosticsOpen]' passed (16.539 seconds).
-Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL7OnboardingStoresTarget]' passed (18.220 seconds).
-Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL8AmberPointAppliesAndPersists]' passed (30.667 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test1TabBarRoundTrip]' passed (22.174 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test2HomeRowOpensDetailAndBack]' passed (16.177 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test3DetailPeriodTabs]' passed (12.931 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test4DayBarFocusToggles]' passed (11.957 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test5TargetSheetChangesHero]' passed (14.798 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test6MonitorSwitchFlips]' passed (14.573 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test7SummaryCardFocus]' passed (13.474 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test10MasterSwitchPausesHome]' passed (22.761 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test11RemovePerAppTarget]' passed (13.200 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test12OnboardingCompletes]' passed (18.748 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test13TargetPersistsAcrossRelaunch]' passed (15.553 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test8DayPillSelectsPastDay]' passed (19.162 seconds).
-Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test9TargetPresetChangesZone]' passed (13.164 seconds).
+Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL7OnboardingStoresTarget]' passed (16.562 seconds).
+Test Case '-[SocialTimeMonitorUITests.LiveAppUITests testL8AmberPointAppliesAndPersists]' passed (23.572 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test1TabBarRoundTrip]' passed (17.383 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test2HomeRowOpensDetailAndBack]' passed (13.694 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test3DetailPeriodTabs]' passed (11.090 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test4DayBarFocusToggles]' passed (11.156 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test5TargetSheetChangesHero]' passed (15.054 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test6MonitorSwitchFlips]' passed (14.361 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests test7SummaryCardFocus]' passed (13.475 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test10MasterSwitchPausesHome]' passed (21.558 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test11RemovePerAppTarget]' passed (11.719 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test12OnboardingCompletes]' passed (19.107 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test13TargetPersistsAcrossRelaunch]' passed (15.975 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test8DayPillSelectsPastDay]' passed (10.798 seconds).
+Test Case '-[SocialTimeMonitorUITests.ProveItWorksUITests2 test9TargetPresetChangesZone]' passed (11.892 seconds).
+Test Case '-[SocialTimeMonitorUITests.ReviewFixUITests testR11WeekStartChangeRestartsAndPersists]' passed (29.255 seconds).
+Test Case '-[SocialTimeMonitorUITests.ReviewFixUITests testR13NoWarningWhenNotificationsAllowed]' passed (15.847 seconds).
+Test Case '-[SocialTimeMonitorUITests.ReviewFixUITests testR4MasterSwitchRestartsMonitoring]' passed (30.362 seconds).
+Test Case '-[SocialTimeMonitorUITests.ReviewFixUITests testR5ARealTargetChangeStillRestarts]' passed (17.713 seconds).
+Test Case '-[SocialTimeMonitorUITests.ReviewFixUITests testR5TargetTabAloneDoesNotRestartMonitoring]' passed (31.134 seconds).

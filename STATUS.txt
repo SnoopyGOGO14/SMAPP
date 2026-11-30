@@ -14,3 +14,4 @@ uitests: dd01bc54e7c3fc871caf89a1fafb61168cd36074 success run:12
 screens: 5dd6abd53a7c225dcad3c340021976e750fef21d success 13m run:61
 build: b608f6e2c1d4f237f5e4a42a126e73c1d0655013 success 3m run:58
 device-compile: b608f6e2c1d4f237f5e4a42a126e73c1d0655013 debug=success release=success run:58
+uitests: b608f6e2c1d4f237f5e4a42a126e73c1d0655013 success run:14
